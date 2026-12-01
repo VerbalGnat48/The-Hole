@@ -281,6 +281,30 @@ function addEnemy(array_type) {
 
 	//Set Values
 	var enemySrc = "./Images/Gloomhaven_2e/Enemies/" + enemies[enemySelection.value][0] + ".avif";
+
+	//Random People Generator
+	var random = getRandomIntInclusive(0, 512);
+	//Liam
+	if (random === 1) {
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "NurseLiamCard" + ".avif";
+	}
+	//Austin
+	if (random === 2) {
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Austin" + ".avif";
+	}
+	//Carter
+	if (random === 3) {
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Carter" + ".png";
+	}
+	//Ian
+	if (random === 4) {
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Ian_02" + ".png";
+	}
+	//Asher
+	if (random === 5) {
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Asher" + ".avif";
+	}
+
 	var level = Number(document.getElementById("Enemy_Selector_Levels").value);
 	var enemyName = enemies[enemySelection.value][0].replace(/\s+/g,"");
 	var health = 0;
