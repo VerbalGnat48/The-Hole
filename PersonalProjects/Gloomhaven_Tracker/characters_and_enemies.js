@@ -459,11 +459,14 @@ document.addEventListener('input', (event) => {
 		if (inRound) {
 			//Get Enemy Scores
 			for (i=0; i<enemy_standees.length; i++) {
-				var index = enemy_score_cards.findIndex(row => row.includes(enemy_standees[i].name.split("_")[0]));
-				var cardScore = enemy_score_cards[index][3][1];
-				//Name, Score 1, Score 2, Player or Enemy, Elite or Normal, Standee Number
-				temp_score_array.push( [enemy_standees[i].name, cardScore, 99, 2, enemy_standees[i].type, enemy_standees[i].number] );
-				all_people.push(enemy_standees[i]);
+				if (!all_people.find(user => user.name === enemy_standees[i].name) ) {
+					//If already exists don't add it
+					var index = enemy_score_cards.findIndex(row => row.includes(enemy_standees[i].name.split("_")[0]));
+					var cardScore = enemy_score_cards[index][3][1];
+					//Name, Score 1, Score 2, Player or Enemy, Elite or Normal, Standee Number
+					temp_score_array.push( [enemy_standees[i].name, cardScore, 99, 2, enemy_standees[i].type, enemy_standees[i].number] );
+					all_people.push(enemy_standees[i]);
+				}
 			}
 		}
 	}

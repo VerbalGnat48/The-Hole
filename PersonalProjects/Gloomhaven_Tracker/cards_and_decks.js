@@ -153,12 +153,12 @@ function setDifficulty() {
 
 function flipModifierDeck() {
 	//Check if Current Card 2 says to Shuffle
-	if (modifier_deck[3]) {
+/*	if (modifier_deck[3]) {
 		if (modifier_deck[3].shuffle) {
 			shuffleModifierDeck();
 			return;
 		}
-	}
+	} */
 
 	//Ranomly Choose a Useable card to use
 	var total = modifier_deck[0].length - 1;

@@ -239,7 +239,7 @@ function nextAction() {
 
 			if (score_array.length > 1) {
 				//If next card has a different score
-				if (score_array[0][1] != score_array[1][1]) {
+				if (score_array[0][1] != score_array[1][1] || score_array[0][0] != score_array[1][0]) {
 					var previous_scorer = score_array[0][0];
 					score_array.shift();
 
@@ -308,6 +308,9 @@ function nextAction() {
 
 		//End of Round
 		if (highlightedTarget === null) {
+			//Do out of round stuff
+			inRound = false;
+
 			//Remove Standees with 0 Health
 			for (let i = all_people.length - 1; i >= 0; i--) {
 				var target = document.getElementById(all_people[i].name + "_Health");
@@ -334,6 +337,14 @@ function nextAction() {
 
 			//
 			document.getElementById("Attack_Info").textContent = "Attack Actions";
+
+			//Check if Modifer Deck Used Cards has a card with shuffle
+			for (i=0; i<modifier_deck[1].length; i++) {
+				if (modifier_deck[1][i].shuffle) {
+					shuffleModifierDeck();
+					break;
+				}
+			}
 		}
 	}
 }
@@ -371,7 +382,16 @@ document.addEventListener('keydown', (event) => {
 	if (event.repeat) return;
 
 	//Start Game on Enter
-	if (event.key === 'Enter') {
+	if (event.key === 'Enter' && !inRound) {
+		//Make Sure All Enemy Standees have a value before Starting the Round
+		for (i=0; i<enemy_standees.length; i++) {
+			if (document.getElementById(enemy_standees[i].name + "_Standee").value === "") {
+				alert("All Standees must have a value before starting!");
+				return;
+			}
+		}
+
+		//Start Round
 		event.preventDefault();
 		startRound();
 	}
