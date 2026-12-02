@@ -13,26 +13,12 @@
 	<div class="page-container" style="flex-direction:row; column-gap:10px; justify-content:space-evenly; min-width:100%;">
 		<!--Characters-->
 		<div class="box-long" style="column-gap:10px;">
-			<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
-				<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
-			</div>
 			<div class="box-container" id="Character_Box_Container" style="column-gap:25px; row-gap:25px; flex-direction:column; min-height:100vh;">
 				<div class="box-tall" style="column-gap:20px;">
 					<div class="box-long" style="column-gap:20px;">
 						<p id="Next_Round_Btn" onclick="startRound()" style="margin-top:50px; cursor:pointer;">Start Round (Enter)</p>
 						<p id="Round_Tracker" style="margin-top:50px; cursor:pointer;">0</p>
-						<p id="Next_Play_Btn" onclick="nextAction()" style="margin-top:50px; cursor:pointer;">Next Turn/Action (Q)</p>
+						<p id="Next_Play_Btn" onclick="nextAction()" style="margin-top:50px; cursor:pointer;">Next Action (Q)</p>
 					</div>
 					<div class="box-long" style="column-gap:20px;">
 						<img src="./Images/Conditions/Pierce.png" class="action-BtnD" style="margin-top:30px; height:40px;" id="pPB" onclick="playerPierceToggle(this.id)">
@@ -88,6 +74,20 @@
 				</div>
 				<div class="box-tall" id="Enemy_Stat_Box" style="height:90vh;min-width:500px;max-width:2000; row-gap:15px;column-gap:25px; border-right:3px solid white;"></div>
 			</div>
+			<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
+				<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
+				<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
+			</div>
 			<div class="box-tall" id="Enemy_Container" style="height:100vh; justify-content:flex-start;">
 				<div class="box-long" style="column-gap:10px;">
 					<select name="enemies" id="Enemy_Selector"></select>
@@ -99,15 +99,23 @@
 						<option value="true">Summoned</option>
 					</select>
 				</div>
-				<div class="box-long" style="column-gap:10px;">
-					<div class="box-tall" style="row-gap:10px;">
+				<div class="box-tall" style="column-gap:10px; row-gap:10px;">
+					<div class="box-long" style="column-gap:10px;">
 						<img src="./Images/Icons/Shuffle.png" class="action-Btn" style="height:25px" onclick="shuffleModifierDeck()">
 						<img src="./Images/Icons/Flip.png" class="action-Btn" style="height:25px" onclick="flipModifierDeck()">
-						<img src="./Images/Icons/Bless.png" class="action-Btn" style="height:35px" onclick="modifyModifierDeck('Bless')">
-						<img src="./Images/Icons/Curse.png" class="action-Btn" style="height:35px" onclick="modifyModifierDeck('Curse')">
+						<div class="box-long" style="column-gap:5px;">
+							<img src="./Images/Icons/Bless.png" class="action-Btn" style="height:35px" onclick="modifyModifierDeck('Bless')">
+							<p id="Bless_Counter">0</p>
+						</div>
+						<div class="box-long" style="column-gap:5px;">
+							<img src="./Images/Icons/Curse.png" class="action-Btn" style="height:35px" onclick="modifyModifierDeck('Curse')">
+							<p id="Curse_Counter">0</p>
+						</div>
 					</div>
-					<img id="EnemyModDeck" src="./Images/AttackModifiers/Back.png" style="height:auto;width:200px; cursor:pointer;" data-add="0">
-					<img id="EnemyModDeckOld" src="./Images/AttackModifiers/Back.png" style="height:auto;width:200px; cursor:pointer;" data-add="0">
+					<div class="box-long" style="column-gap:10px;">
+						<img id="EnemyModDeck" src="./Images/AttackModifiers/Back.png" style="height:auto;width:200px; cursor:pointer;" data-add="0">
+						<img id="EnemyModDeckOld" src="./Images/AttackModifiers/Back.png" style="height:auto;width:200px; cursor:pointer;" data-add="0">
+					</div>
 				</div>
 				<div class="box-enemy" id="Enemy_Box" style="position:relative;"></div>
 			</div>

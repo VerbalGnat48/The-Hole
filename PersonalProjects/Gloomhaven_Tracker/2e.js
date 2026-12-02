@@ -270,8 +270,8 @@ function makeEnemyScoreCards() {
 	makeEnemyScoreCard("CrystalRot", 18, "Fill Muddle All R4 | Fill", "", "", true);
 	makeEnemyScoreCard("CrystalRot", 34, "Fill Move | Attack -1 | Fill Heal 1 R3 Safeguard | Consume:Dark", "", "", false);
 	makeEnemyScoreCard("CrystalRot", 40, "Fill Move +1 | Fill Heal 1 T2 R3 Ward | Consume:Dark", "", "", false);
-	makeEnemyScoreCard("CrystalRot", 28, "Attack 0 / Muddle | Heal 2 | Strengthen", "", "", false);
-	makeEnemyScoreCard("CrystalRot", 28, "Attack 0 / Muddle | Heal 2 | Strengthen", "", "A", false);
+	makeEnemyScoreCard("CrystalRot", 28, "Attack 0 / Muddle | Heal 2 | Strengthen Self", "", "", false);
+	makeEnemyScoreCard("CrystalRot", 28, "Attack 0 / Muddle | Heal 2 | Strengthen Self", "", "A", false);
 
 	//City Archer
 	makeEnemyScoreCard("CityArcher", 29, "Fill Move | Attack -1 / Immobilize", "Archer", "", true);
@@ -284,7 +284,7 @@ function makeEnemyScoreCards() {
 	makeEnemyScoreCard("CityArcher", 56, "Attack -1", "Archer", "", false);
 
 	//City Guard
-	makeEnemyScoreCard("CityGuard", 55, "Fill Move -1 | Attack 0 | Strengthen", "Guard", "", true);
+	makeEnemyScoreCard("CityGuard", 55, "Fill Move -1 | Attack 0 | Strengthen Self", "Guard", "", true);
 	makeEnemyScoreCard("CityGuard", 50, "Fill Move | Attack 0", "Guard", "", false); makeEnemyScoreCard("CityGuard", 50, "Fill Move | Attack 0", "Guard", "A", false);
 	makeEnemyScoreCard("CityGuard", 30, "Fill Move +1 | Attack -1", "Guard", "", false);
 	makeEnemyScoreCard("CityGuard", 15, "Attack 0 / Poison | Shield 1", "Guard", "_1", false);
@@ -384,7 +384,7 @@ function makeEnemyScoreCards() {
 	makeEnemyScoreCard("InoxArcher", 56, "Attack -1", "Archer", "", false);
 
 	//Inox Guard
-	makeEnemyScoreCard("InoxGuard", 55, "Fill Move -1 | Attack 0 | Strengthen", "Guard", "", true);
+	makeEnemyScoreCard("InoxGuard", 55, "Fill Move -1 | Attack 0 | Strengthen Self", "Guard", "", true);
 	makeEnemyScoreCard("InoxGuard", 50, "Fill Move | Attack 0", "Guard", "", false); makeEnemyScoreCard("InoxGuard", 50, "Fill Move | Attack 0", "Guard", "A", false);
 	makeEnemyScoreCard("InoxGuard", 30, "Fill Move +1 | Attack -1", "Guard", "", false);
 	makeEnemyScoreCard("InoxGuard", 15, "Attack 0 / Poison | Shield 1", "Guard", "_1", false);
@@ -430,7 +430,7 @@ function makeEnemyScoreCards() {
 
 	//Lurker Soldier
 	makeEnemyScoreCard("LurkerSoldier", 23, "Fill Move | Attack -1 | Shield 1 | Infuse:Ice", "", "", true);
-	makeEnemyScoreCard("LurkerSoldier", 41, "Consume:Ice:Strengthen | Fill Move |  Attack -1 / Wound", "", "", false);
+	makeEnemyScoreCard("LurkerSoldier", 41, "Consume:Ice:Strengthen Self | Fill Move |  Attack -1 / Wound", "", "", false);
 	makeEnemyScoreCard("LurkerSoldier", 64, "Attack 1 / Muddle", "", "", false);
 	makeEnemyScoreCard("LurkerSoldier", 61, "Fill Move -1 | Attack 1", "", "", false);
 	makeEnemyScoreCard("LurkerSoldier", 38, "Fill Move | Attack 0", "", "_1", false); makeEnemyScoreCard("LurkerSoldier", 38, "Fill Move | Attack 0", "", "_2", false);
@@ -456,7 +456,7 @@ function makeEnemyScoreCards() {
 	makeEnemyScoreCard("Ooze", 36, "Fill Move +1 | Attack -1 | Infuse:Grass", "", "", false);
 
 	//Rending Drake
-	makeEnemyScoreCard("RendingDrake", 6, "Shield 2 | Heal 2 | Strengthen", "", "", false);
+	makeEnemyScoreCard("RendingDrake", 6, "Shield 2 | Heal 2 | Strengthen Self", "", "", false);
 	makeEnemyScoreCard("RendingDrake", 72, "Attack -1 | Attack -1 | Attack -2", "", "", true);
 	makeEnemyScoreCard("RendingDrake", 59, "Fill Move -2 | Attack 1", "", "", false);
 	makeEnemyScoreCard("RendingDrake", 54, "Fill Move -2 | Attack -1 / Poison", "", "", false);
@@ -493,7 +493,7 @@ function makeEnemyScoreCards() {
 	makeEnemyScoreCard("SpittingDrake", 87, "Fill Move -1 | Attack 1", "", "", false);
 	makeEnemyScoreCard("SpittingDrake", 89, "Attack -2 / Stun", "", "_1", false);
 	makeEnemyScoreCard("SpittingDrake", 89, "Fill Move -1 | Attack -2 / Poison", "", "_2", true);
-	makeEnemyScoreCard("SpittingDrake", 6, "Shield 2 | Heal 2 | Strengthen", "", "", false);
+	makeEnemyScoreCard("SpittingDrake", 6, "Shield 2 | Heal 2 | Strengthen Self", "", "", false);
 
 	//Stone Construct
 	makeEnemyScoreCard("StoneConstruct", 28, "Fill Move +1 | Attack -2 / Immobilize", "", "_1", false);

@@ -12,7 +12,6 @@ function flipScoreCard(element) {
 
 	//Get index of where name is at
 	var index = enemy_score_cards.findIndex(row => row.includes(Id.split("_")[0]));
-console.log(enemy_stat_cards[index].flipTimer);
 
 	if (enemy_stat_cards[index].flipTimer === 0) {
 		//Check if card can be flipped
@@ -186,6 +185,17 @@ function flipModifierDeck() {
 	//Remove any Bless or Curse acrds
 	for (i=0; i<modifier_deck[1].length; i++) {
 		if ( modifier_deck[1][i].effect === "Bless" || modifier_deck[1][i].effect === "Curse"  ) {
+			//Remove -1 from counter(s)
+			//Bless
+			if (modifier_deck[1][i].effect === "Bless") {
+				document.getElementById("Bless_Counter").textContent = Number(document.getElementById("Bless_Counter").textContent) - 1;
+			}
+			//Curse
+			else {
+				document.getElementById("Curse_Counter").textContent = Number(document.getElementById("Curse_Counter").textContent) - 1;
+			}
+
+			//Remove
 			modifier_deck[1].splice(i, 1)
 		}
 	}
@@ -235,10 +245,12 @@ function shuffleModifierDeck() {
 function modifyModifierDeck(action) {
 	if (curses < 10 && action === "Curse") {
 		modifier_deck[0].push(new ModifierCard("Curse") );
+		document.getElementById("Curse_Counter").textContent = Number(document.getElementById("Curse_Counter").textContent) + 1;
 		curses++;
 	}
 	else if (action === "Bless") {
 		modifier_deck[0].push(new ModifierCard("Bless") );
+		document.getElementById("Bless_Counter").textContent = Number(document.getElementById("Bless_Counter").textContent) + 1;
 	}
 	shuffleModifierDeck();
 }

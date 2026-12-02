@@ -116,43 +116,18 @@ function dropConditionHandler(ev) {
 }
 
 function preAddConditions(person, condition, target) {
-	//Too Many Doom
-	if (condition.id === "Doom" && doomCounter > 0) {
-		console.log("Doom to many");
+	//Check if Positive or Negative Condition
+	if (conditions[0][1].includes(condition.id) && !person.posCons.includes(condition.id) ) {
+		//Apply Pos
+		addCondition(person.posCons, condition, target, false);
 	}
-
-	//Add Doom
-	else if (condition.id === "Doom" && doomCounter < 1) {
-		doomCounter++;
+	else if (conditions[1][1].includes(condition.id) && (condition.id === "Doom" || condition.id === "Plague") ) {
+		//Apply Doom or Plague
+		addCondition(person.negCons, condition, target, true);
+	}
+	else if (conditions[1][1].includes(condition.id) && !person.negCons.includes(condition.id) ) {
+		//Apply Neg
 		addCondition(person.negCons, condition, target, false);
-	}
-
-	//Too Many Plauge
-	else if (condition.id === "Plague" && plagueCounter >= 12) {
-		console.log("Plague to many");
-	}
-
-	//Other Conditions
-	else {
-		//Plauge Check
-		if (condition.id === "Plague" && plagueCounter < 12) {
-			if (person.negCons.filter(item => item.name === "Plague").length < 3 ) {
-				addCondition(person.negCons, condition, target, true);
-			}
-		}
-
-		//Others
-		else {
-			//Check if Positive or Negative Condition
-			if (conditions[0][1].includes(condition.id) && !person.posCons.includes(condition.id) ) {
-				//Apply Pos
-				addCondition(person.posCons, condition, target, false);
-			}
-			else if (conditions[1][1].includes(condition.id) && !person.negCons.includes(condition.id) ) {
-				//Apply Neg
-				addCondition(person.negCons, condition, target, false);
-			}
-		}
 	}
 }
 
@@ -217,14 +192,6 @@ function removeCondition(conBox, condition, target) {
 	for (i=0; i<conBox.length; i++) {
 		if (conBox[i].name === condition) {
 			conBox.splice(i, 1);
-			//Doom
-			if (condition.includes("Doom") ) {
-				doomCounter--;
-			}
-			//Plague
-			if (condition.includes("Plague") ) {
-				plagueCounter--;
-			}
 		}
 	}
 }
@@ -271,6 +238,24 @@ document.addEventListener('click', function(event) {
 			else if (conditions[1][1].includes(con) ) {
 				removeCondition(person.negCons, con, person.name)
 			}
+		}
+	}
+
+	//Move Elements
+	else if (elements.includes(clickedElement.id) ) {
+		//Element
+		var element = clickedElement.id;
+		var hasInert = document.getElementById("Inert").querySelector(`[id*="${element}"]`) !== null;
+		var hasStrong = document.getElementById("Strong").querySelector(`[id*="${element}"]`) !== null;
+
+		//Move Inert to Strong
+		if (hasInert) {
+			moveElementTo(element, "Strong");
+		}
+
+		//Move Strong to Inert
+		else if (hasStrong) {
+			moveElementTo(element, "Inert");
 		}
 	}
 });

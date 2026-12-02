@@ -326,6 +326,12 @@ function nextAction() {
 				}
 			}
 
+			//Clear Player Scores
+			for (i=0; i<selected_characters.length; i++) {
+				document.getElementById(selected_characters[i].name + "_Score").value = "";
+				document.getElementById(selected_characters[i].name + "_Score02").value = "";
+			}		
+
 			//
 			document.getElementById("Attack_Info").textContent = "Attack Actions";
 		}
@@ -366,6 +372,7 @@ document.addEventListener('keydown', (event) => {
 
 	//Start Game on Enter
 	if (event.key === 'Enter') {
+		event.preventDefault();
 		startRound();
 	}
 
@@ -466,7 +473,7 @@ document.addEventListener('keydown', (event) => {
 	}
 
 	//Sub 1 to Attack/Heal Value
-	else if (event.key === "ArrowDown" && (attackMode || healMode) && Number(follower.innerText) - 1 > 0) {
+	else if (event.key === "ArrowDown" && (attackMode || healMode) && Number(follower.innerText) - 1 >= 0) {
 		event.preventDefault();
 		follower.innerText = Number(follower.innerText) - 1;
 		//Crit +1

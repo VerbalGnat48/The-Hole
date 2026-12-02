@@ -398,12 +398,12 @@ function addEnemy(array_type) {
 						<div class="box-tall" id="${eStatName + '_Normal'}">
 							<p style="margin:5px; color:white; font-size:20px;">M:${enemy.nMove}</p>
 							<p style="margin:5px; color:white; font-size:20px;" id="${eStatName + '_nAttack'}">A:${enemy.nAttack}</p>
-							<p style="margin:5px; color:white; font-size:20px;">S:${enemy.nShield}</p>
+							<!--<p style="margin:5px; color:white; font-size:20px;">S:${enemy.nShield}</p>-->
 						</div>
 						<div class="box-tall" id="${eStatName + '_Elite'}">
 							<p style="margin:5px; color:gold; font-size:20px;">M:${enemy.eMove}</p>
 							<p style="margin:5px; color:gold; font-size:20px;" id="${eStatName + '_eAttack'}">A:${enemy.eAttack}</p>
-							<p style="margin:5px; color:gold; font-size:20px;">S:${enemy.eShield}</p>
+							<!--<!p style="margin:5px; color:gold; font-size:20px;">S:${enemy.eShield}</p>-->
 						</div>
 					</div>
 				</div>

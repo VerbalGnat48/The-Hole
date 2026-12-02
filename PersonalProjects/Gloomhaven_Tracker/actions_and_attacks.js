@@ -414,19 +414,21 @@ document.addEventListener('click', function(event) {
 			//Pierce from Score Card
 			if (cardPierce > 0 && newHealth > 0) {
 				for (i=1; i<=cardPierce; i++) {
-					newHealth--;
-					attackValue--;
-					if (newHealth === 0 || attackValue === 0) { break; }
+					shield--;
+					if (shield === 0) {
+						break;
+					}
 				}
 			}
 
 			//Apply Pierce from Player to Enemy if that is the attack order
 			if (playerPierce && !enemyAttack && newHealth > 0) {
 				var pierce = Number(document.getElementById("playerPierce").textContent);
-				for (i=1; i<=pierce; i++) {
-					newHealth--;
-					attackValue--;
-					if (newHealth === 0 || attackValue === 0) { break; }
+				for (i=0; i<pierce; i++) {
+					shield--;
+					if (shield === 0) {
+						break;
+					}
 				}
 			}
 
@@ -535,6 +537,16 @@ document.addEventListener('click', function(event) {
 				break;
 			}
 		}
+	}
+
+	//Don't Reset if in Condition Mode
+	else if (!clickedElement.id.includes("Image") && !clickedElement.id.includes("Condition") && !conditions.find(name => name === clickedElement.id) ) {
+		//Reset
+		document.documentElement.style.cursor = "default";
+		conditionMod = null;
+		follower.style.display = "none";
+		follower.style.color = "white";
+		canCrit = true;
 	}
 
 });
