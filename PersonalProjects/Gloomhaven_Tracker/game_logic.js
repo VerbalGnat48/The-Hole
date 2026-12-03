@@ -128,8 +128,8 @@ function gameSetup() {
 	var list = document.getElementById("Summon_Selector");
 	for (i=0; i<selected_characters.length; i++) {
 		for (j=0; j<summons.length; j++) {
-			if (summons[j][0] === selected_characters[i].name && summons[j][1] <= selected_characters[i].level) {
-				var newOption = new Option(summons[j][2], 0);
+			if (summons[j][0] === selected_characters[i].name && summons[j][2] <= selected_characters[i].level) {
+				var newOption = new Option(summons[j][3], i + j);
 				list.add(newOption);
 			}
 		}

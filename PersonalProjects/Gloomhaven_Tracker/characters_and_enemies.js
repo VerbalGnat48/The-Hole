@@ -2,7 +2,6 @@
 // Characters
 //
 var selected_characters = [];
-var selected_summons = [];
 var levelFlag = false;
 var inRound = 0;
 var crit = false;
@@ -219,6 +218,64 @@ function makeSelectedCharacters() {
 	makeEnemyList();
 	makeEnemyScoreCards();
 	gameSetup();
+}
+
+
+
+/////////////////////////////////////////////
+// Summons
+//
+var summonNumber = 0;
+var selected_summons = [];
+
+function addSummon() {
+	//Get Values Set
+	var box = document.getElementById("Summon_Box");
+	summonNumber++;
+
+	//Make Enemy Container(s)
+	var summonSelection = document.getElementById("Summon_Selector")
+	var summonBoxContainer = document.createElement("box-container");
+	box.appendChild(summonBoxContainer);
+
+	//Set Values
+	var summonSrc = "./Images/Gloomhaven_2e/Summons/StaunchGarralev.jpg";
+	var summonName = summonSelection.selectedOptions[0].text;
+	var health = 0;
+	var shield = 0;
+	
+	//
+	summon = summons.find(user => user[3] === summonName);
+	selected_summons.push(new Summon(summon) );
+	var old = summon;
+	summon = selected_summons.at(-1);
+
+	summonBoxContainer.innerHTML = `
+	<div class="box-long" style="column-gap:5px;">
+		<div class="box-tall" id="${summon.name}" style="position:relative">
+			<img src="${summonSrc}" id="${summon.name + '_Image'}" class="enemy-image">
+			<img class="enemy-delete" onclick="removeStandee(${summon.name})">
+			<div class="box-long" style="column-gap:5px;">
+				<div class="box-long">
+					<p id="${summon.name + "_Health"}" style="margin:5px; color:red; font-size:24px;" data-health="${summon.health}">${summon.health}</p>
+					<div class="box-tall">
+						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Health'})" style="width:10px;height:10px; cursor:pointer;">
+						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Health'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
+					</div>
+				</div>
+				<div class="box-long">
+					<p id="${summon.name + "_Shield"}" style="margin:5px; color:cyan; font-size:24px;" data-shield="${summon.shield}">${summon.shield}</p>
+					<div class="box-tall">
+						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Shield'})" style="width:10px;height:10px; cursor:pointer;">
+						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Shield'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="box-tall" id="${summon.name + '_Conditions'}" style="border:3px solid ${old[1]}; min-width:35px;max-width:70px;height:160px;"
+			ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"></div>
+	</div>
+	`;
 }
 
 

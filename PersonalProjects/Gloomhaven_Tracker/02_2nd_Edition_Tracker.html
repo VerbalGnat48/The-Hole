@@ -11,6 +11,22 @@
 </style>
 <body onload="makeSelectedCharacters(); setDifficulty()">
 	<div class="page-container" style="flex-direction:row; column-gap:10px; justify-content:space-evenly; min-width:100%;">
+		<!--Conditions 1-->
+		<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
+			<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
+		</div>
+
 		<!--Characters-->
 		<div class="box-long" style="column-gap:10px; row-gap:20px;">
 			<div class="box-container" id="Character_Box_Container" style="column-gap:25px; row-gap:25px; flex-direction:column; min-height:100vh;">
@@ -43,7 +59,7 @@
 				</div>
 				<select name="summons" id="Summon_Selector"></select>
 			</div>
-			<div class="box-summon" id="Summon_Box" style="height:100vh; justify-content:flex-start;">
+			<div class="box-summon" id="Summon_Box" style="position:relative;">
 			</div>
 		</div>
 
@@ -86,6 +102,8 @@
 				</div>
 				<div class="box-tall" id="Enemy_Stat_Box" style="height:90vh;min-width:500px;max-width:2000; row-gap:15px;column-gap:25px; border-right:3px solid white;"></div>
 			</div>
+
+			<!--Conditions 2-->
 			<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
 				<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
 				<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
