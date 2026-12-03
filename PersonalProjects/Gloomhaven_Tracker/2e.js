@@ -27,6 +27,55 @@ const characters = [
 ];
 
 //////////////////////////////
+// Summons
+//
+const summons = [
+	["Mindthief", 1, "RatSwarm",				5, 0, 2, "Poison"],
+	["Mindthief", 5, "RatMonstrosity",			8, 0, 3, 0],
+	["Mindthief", 9, "RatKing",					10,0, 5, 0],
+
+	["Tinkerer", 1, "Decoy",					10,0, 0, 0],
+	["Tinkerer", 4, "BattleBot",				7, 0, 3, 0],
+	["Tinkerer", 7, "KillBot",					8, 0, 3, 0],
+
+	["Bladeswarm", 1, "SoulLeeches",			4, 0, 1, 0],
+	["Bladeswarm", 1, "CreepingBeetles",		5, 0, 2, 0],
+	["Bladeswarm", 1, "AngryWasps",				3, 0, 0, 0],
+	["Bladeswarm", 1, "SteelScarabs",			4, 1, 1, 0],
+	["Bladeswarm", 3, "BloatMaggots",			3, 0, 1, 0],
+	["Bladeswarm", 5, "LightningMoths",			3, 0, 0, 0],
+	["Bladeswarm", 7, "RageHornets",			5, 0, 3, 0],
+	["Bladeswarm", 9, "RustVermin",				7, 0, 3, 0],
+
+	["Doomstalker", 1, "GreenSnake",			5, 0, 2, 0],
+	["Doomstalker", 1, "ViciousKackal",			4, 0, 2, "Wound"],
+	["Doomstalker", 1, "BattleBoar",			7, 0, 2, 0],
+	["Doomstalker", 3, "StaunchGarralev",		8, 0, 2, "Pierce 3"],
+	["Doomstalker", 5, "WarRaptor",				6, 0, 3, 0],
+	["Doomstalker", 7, "HornedHristek",			7, 0, 2, 0],
+	["Doomstalker", 9, "GreatArchinotl",		8, 0, 3, 0],
+
+	["Elementalist", 7, "ChromaticConstruct",	7, 0, 1, 0],
+	["Elementalist", 9, "ElementalistConduit",	3, 0, 2, 0],
+
+	["Soultether", 1, "IronBeast",				7, 1, 1, 0],
+	["Soultether", 1, "ShadowWolves",			2, 0, 2, "Pierce 3"],
+	["Soultether", 1, "RiftSpirit",				2, 0, 0, "Muddle"],
+	["Soultether", 1, "ThornShooter",			3, 0, 0, "Poison"],
+	["Soultether", 1, "FloatingJellyfish",		5, 0, 3, 0],
+	["Soultether", 3, "CovetousImp",			5, 0, 3, 0],
+	["Soultether", 4, "EmberSpirit",			3, 0, 1, 0],
+	["Soultether", 5, "RockColossus",			12,0, 1, "Muddle"],
+	["Soultether", 6, "SlimeSpirit",			5, 0, 2, "Poison"],
+	["Soultether", 7, "VoidEater",				6, 0, 4, 0],
+	["Soultether", 9, "PrismaticUnicorn",		8, 0, 3, "Pierce 2"],
+
+	["Wildfury", 1, "WindIdol",					1, 0, 0, 0],
+	["Wildfury", 3, "Monolith",					2, 0, 0, 0],
+	["Wildfury", 9, "VitalForce",				3, 0, 0, 0],
+];
+
+//////////////////////////////
 // Enemies
 //
 const normal_enemies = [

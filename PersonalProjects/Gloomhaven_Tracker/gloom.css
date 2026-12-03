@@ -258,11 +258,27 @@ input::-webkit-inner-spin-button {
 	text-align:center;
 
 	border:1px solid white;
-	height:250px;
-	width:250px;
+	height:210px;
+	width:210px;
 	row-gap:20px;
 }
 
+.box-summon {
+	display:flex;
+	flex-wrap:wrap;
+	flex-direction:column;
+	justify-content:center;
+	align-items:flex-start;
+	text-align:center;
+
+	max-height:1000px;
+	min-width:100px;
+	margin-top:auto;
+	margin-bottom:auto;
+	row-gap:10px;
+	column-gap:5px;
+/*	border:1px solid red; */
+}
 
 
 

@@ -123,6 +123,17 @@ function gameSetup() {
 		total = total + Number(selected_characters[i].level);
 	}
 	ESLE.value = Math.ceil( Math.ceil(total / totalPlayers) / 2);
+
+	//Put Summons in Summons List that match Selected Characters and that fall in/under their levels
+	var list = document.getElementById("Summon_Selector");
+	for (i=0; i<selected_characters.length; i++) {
+		for (j=0; j<summons.length; j++) {
+			if (summons[j][0] === selected_characters[i].name && summons[j][1] <= selected_characters[i].level) {
+				var newOption = new Option(summons[j][2], 0);
+				list.add(newOption);
+			}
+		}
+	}
 }
 
 

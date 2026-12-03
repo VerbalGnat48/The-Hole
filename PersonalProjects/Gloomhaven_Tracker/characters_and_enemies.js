@@ -2,6 +2,7 @@
 // Characters
 //
 var selected_characters = [];
+var selected_summons = [];
 var levelFlag = false;
 var inRound = 0;
 var crit = false;
@@ -359,7 +360,7 @@ function addEnemy(array_type) {
 				</div>
 			</div>
 		</div>
-		<div class="box-tall" id="${enemy.name + '_Conditions'}" style="border:${color}; min-width:35px;max-width:60px;height:160px;"
+		<div class="box-tall" id="${enemy.name + '_Conditions'}" style="border:${color}; min-width:35px;max-width:70px;height:160px;"
 			ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"></div>
 	</div>
 	`;

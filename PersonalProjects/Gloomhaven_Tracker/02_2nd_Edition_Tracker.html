@@ -12,7 +12,7 @@
 <body onload="makeSelectedCharacters(); setDifficulty()">
 	<div class="page-container" style="flex-direction:row; column-gap:10px; justify-content:space-evenly; min-width:100%;">
 		<!--Characters-->
-		<div class="box-long" style="column-gap:10px;">
+		<div class="box-long" style="column-gap:10px; row-gap:20px;">
 			<div class="box-container" id="Character_Box_Container" style="column-gap:25px; row-gap:25px; flex-direction:column; min-height:100vh;">
 				<div class="box-tall" style="column-gap:20px;">
 					<div class="box-long" style="column-gap:20px;">
@@ -21,8 +21,8 @@
 						<p id="Next_Play_Btn" onclick="nextAction()" style="margin-top:50px; cursor:pointer;">Next Action (Q)</p>
 					</div>
 					<div class="box-long" style="column-gap:20px;">
-						<img src="./Images/Conditions/Pierce.png" class="action-BtnD" style="margin-top:30px; height:40px;" id="pPB" onclick="playerPierceToggle(this.id)">
-						<div class="box-long" style="margin-top:30px; height:40px;">
+						<img src="./Images/Conditions/Pierce.png" class="action-BtnD" style="margin-top:10px; height:40px;" id="pPB" onclick="playerPierceToggle(this.id)">
+						<div class="box-long" style="margin-top:10px; height:40px;">
 							<p id="playerPierce" class="attribute-input">2</p>
 							<div class="box-tall">
 								<img src="./Images/Icons/Arrow.png" onclick="addPierce()" style="width:10px;height:10px; cursor:pointer;">
@@ -31,6 +31,19 @@
 						</div>
 					</div>
 				</div>
+			</div>
+		</div>
+
+		<!--Summons-->
+		<div class="box-tall" id="Summon_Container" style="height:100vh; justify-content:flex-start;">
+			<div class="box-tall" style="row-gap:10px;">
+				<div class="box-long" style="column-gap:10px;">
+					<p>Summons</p>
+					<img src="./Images/Icons/Normal.png" class="enemy-selector" id="Add_Summon" onclick="addSummon()">
+				</div>
+				<select name="summons" id="Summon_Selector"></select>
+			</div>
+			<div class="box-summon" id="Summon_Box" style="height:100vh; justify-content:flex-start;">
 			</div>
 		</div>
 
@@ -67,7 +80,6 @@
 				<div class="box-long" style="column-gap:20px;">
 					<p onclick="shuffleAllScoreCards()" style="margin-top:50px; cursor:pointer;">Shuffle All</p>
 					<p onclick="flipAllScoreCards()" style="margin-top:50px; cursor:pointer;">Flip All</p>
-					<p style="margin-top:50px;">Flip Modifier Deck (E)</p>
 				</div>
 				<div class="box-long" style="column-gap:20px;">
 					<p id="Attack_Info" style="font-size:20px; color:chartreuse;">Attack Actions</p>
@@ -88,6 +100,8 @@
 				<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
 				<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
 			</div>
+
+			<!--Enemies 02-->
 			<div class="box-tall" id="Enemy_Container" style="height:100vh; justify-content:flex-start;">
 				<div class="box-long" style="column-gap:10px;">
 					<select name="enemies" id="Enemy_Selector"></select>
@@ -100,9 +114,12 @@
 					</select>
 				</div>
 				<div class="box-tall" style="column-gap:10px; row-gap:10px;">
-					<div class="box-long" style="column-gap:10px;">
+					<div class="box-long" style="column-gap:20px;">
 						<img src="./Images/Icons/Shuffle.png" class="action-Btn" style="height:25px" onclick="shuffleModifierDeck()">
-						<img src="./Images/Icons/Flip.png" class="action-Btn" style="height:25px" onclick="flipModifierDeck()">
+						<div class="box-long" style="column-gap:5px;">
+							<img src="./Images/Icons/Flip.png" class="action-Btn" style="height:25px" onclick="flipModifierDeck()">
+							<p>(E)</p>
+						</div>
 						<div class="box-long" style="column-gap:5px;">
 							<img src="./Images/Icons/Bless.png" class="action-Btn" style="height:35px" onclick="modifyModifierDeck('Bless')">
 							<p id="Bless_Counter">0</p>
@@ -127,6 +144,7 @@
 	<script src="./EnemyStandee.js"></script>
 	<script src="./EnemyCard.js"></script>
 	<script src="./ModifierCard.js"></script>
+	<script src="./Summon.js"></script>
 
 	<script src="./characters_and_enemies.js"></script>
 	<script src="./actions_and_attacks.js"></script>
