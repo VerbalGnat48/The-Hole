@@ -173,7 +173,7 @@ function makeSelectedCharacters() {
 		charBoxContainer.innerHTML = `
 			<div class="box-long" id="${charName}" style="column-gap:10px;">
 				<div class="box-tall" id="${charName + '_Conditions'}" ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"
-					style="min-width:50px;max-width:150px;height:172px; border:2px solid ${temp[i][3]};">
+					style="min-width:50px;max-width:150px;height:172px; border:3px solid ${temp[i][3]};">
 				</div>
 				<div class="box-tall" id="${charName + '_Container'}" style="position:relative">
 					<img src="${charSrc}" id="${charName + '_Image'}" class="Player" height="172" width="136">
@@ -239,8 +239,8 @@ function addSummon() {
 	box.appendChild(summonBoxContainer);
 
 	//Set Values
-	var summonSrc = "./Images/Gloomhaven_2e/Summons/StaunchGarralev.jpg";
 	var summonName = summonSelection.selectedOptions[0].text;
+	var summonSrc = "./Images/Gloomhaven_2e/Summons/" + summonName + ".jpg";
 	var health = 0;
 	var shield = 0;
 	
@@ -253,10 +253,16 @@ function addSummon() {
 	summonBoxContainer.innerHTML = `
 	<div class="box-long" style="column-gap:5px;">
 		<div class="box-tall" id="${summon.name}" style="position:relative">
-			<img src="${summonSrc}" id="${summon.name + '_Image'}" class="enemy-image">
+			<img src="${summonSrc}" id="${summon.name + '_Image'}" class="summon-image">
 			<img class="enemy-delete" onclick="removeStandee(${summon.name})">
+			<img class="summon-attack" id="${summon.name + '_Attack_Btn'}" onclick="Attack(this.id)">
 			<div class="box-long" style="column-gap:5px;">
-				<div class="box-long">
+				<div class="box-long" style="column-gap:5px;">
+					<p id="${summon.name + '_Attack'}" style="margin:5px; font-size:24px;">2</p>
+					<div class="box-tall">
+						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; cursor:pointer;">
+						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
+					</div>
 					<p id="${summon.name + "_Health"}" style="margin:5px; color:red; font-size:24px;" data-health="${summon.health}">${summon.health}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Health'})" style="width:10px;height:10px; cursor:pointer;">

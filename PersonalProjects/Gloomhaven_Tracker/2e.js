@@ -56,7 +56,7 @@ const summons = [
 	["Doomstalker", "#008eae", 9, "GreatArchinotl",			8, 0, 3, 0],
 
 	["Elementalist", "#497e8e", 7, "ChromaticConstruct",	7, 0, 1, 0],
-	["Elementalist", "#497e8e", 9, "ElementalistConduit",	3, 0, 2, 0],
+	["Elementalist", "#497e8e", 9, "ElementalConduit",		3, 0, 2, 0],
 
 	["Soultether", "#784882", 1, "IronBeast",				7, 1, 1, 0],
 	["Soultether", "#784882", 1, "ShadowWolves",			2, 0, 2, "Pierce 3"],
@@ -69,7 +69,9 @@ const summons = [
 	["Soultether", "#784882", 6, "SlimeSpirit",				5, 0, 2, "Poison"],
 	["Soultether", "#784882", 7, "VoidEater",				6, 0, 4, 0],
 	["Soultether", "#784882", 9, "PrismaticUnicorn",		8, 0, 3, "Pierce 2"],
+	["Soultether", "#784882", 9, "FeySubjugator",			4, 0, 1, 0],
 
+	["Wildfury", "#7f3c29", 1, "Pawblo",					0, 0, 2, 0],
 	["Wildfury", "#7f3c29", 1, "WindIdol",					1, 0, 0, 0],
 	["Wildfury", "#7f3c29", 3, "Monolith",					2, 0, 0, 0],
 	["Wildfury", "#7f3c29", 9, "VitalForce",				3, 0, 0, 0],

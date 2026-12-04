@@ -11,22 +11,6 @@
 </style>
 <body onload="makeSelectedCharacters(); setDifficulty()">
 	<div class="page-container" style="flex-direction:row; column-gap:10px; justify-content:space-evenly; min-width:100%;">
-		<!--Conditions 1-->
-		<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
-			<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
-			<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
-		</div>
-
 		<!--Characters-->
 		<div class="box-long" style="column-gap:10px; row-gap:20px;">
 			<div class="box-container" id="Character_Box_Container" style="column-gap:25px; row-gap:25px; flex-direction:column; min-height:100vh;">
@@ -57,41 +41,33 @@
 					<p>Summons</p>
 					<img src="./Images/Icons/Normal.png" class="enemy-selector" id="Add_Summon" onclick="addSummon()">
 				</div>
-				<select name="summons" id="Summon_Selector"></select>
+				<select name="summons" id="Summon_Selector">
+					<option value="false">Select A Summon</option>
+				</select>
 			</div>
 			<div class="box-summon" id="Summon_Box" style="position:relative;">
 			</div>
 		</div>
 
-		<!--Elements-->
-		<div class="box-tall">
-			<div class="box-tall" style="row-gap:10px;">
-				<!--Strong-->
-				<div class="element-box" id="Strong" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
-				<div class="box-long" style="height:50px;width:250px;">
-					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Waning', 'Strong')" style="width:50px;height:50px; cursor:pointer;">
-					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Strong', 'Waning')" style="width:50px;height:50px; cursor:pointer; rotate:180deg;">
-				</div>
-				<!--Waning-->
-				<div class="element-box" id="Waning" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
-				<div class="box-long" style="height:50px;width:250px;">
-					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Inert', 'Waning')" style="width:50px;height:50px; cursor:pointer;">
-					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Waning', 'Inert')" style="width:50px;height:50px; cursor:pointer; rotate:180deg;">
-				</div>
-				<!--Inert-->
-				<div class="element-box" id="Inert" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
-					<img src="./Images/Icons/Elements/Fire.png" id="Fire" class="element" ondragstart="dragstartHandler(event)">
-					<img src="./Images/Icons/Elements/Ice.png" id="Ice" class="element" ondragstart="dragstartHandler(event)">
-					<img src="./Images/Icons/Elements/Grass.png" id="Grass" class="element" ondragstart="dragstartHandler(event)">
-					<img src="./Images/Icons/Elements/Wind.png" id="Wind" class="element" ondragstart="dragstartHandler(event)">
-					<img src="./Images/Icons/Elements/Dark.png" id="Dark" class="element" ondragstart="dragstartHandler(event)">
-					<img src="./Images/Icons/Elements/Light.png" id="Light" class="element" ondragstart="dragstartHandler(event)">
-				</div>
-			</div>
+		<!--Conditions 1-->
+		<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
+			<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
+			<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
 		</div>
 
 		<!--Enemies-->
 		<div class="box-long" style="column-gap:20px;">
+			<!--Enemy Cards-->
 			<div class="box-tall">
 				<div class="box-long" style="column-gap:20px;">
 					<p onclick="shuffleAllScoreCards()" style="margin-top:50px; cursor:pointer;">Shuffle All</p>
@@ -103,23 +79,7 @@
 				<div class="box-tall" id="Enemy_Stat_Box" style="height:90vh;min-width:500px;max-width:2000; row-gap:15px;column-gap:25px; border-right:3px solid white;"></div>
 			</div>
 
-			<!--Conditions 2-->
-			<div class="box-tall" id="Conditions" style="row-gap:25px; flex-direction:column; min-height:75vh; border:1px solid white;">
-				<img src="./Images/Conditions/Safeguard.png" id="Safeguard" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Ward.png" id="Ward" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Invisible.png" style="border:1px solid chartreuse" id="Invisible" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Strengthen.png" id="Strengthen" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Wound.png" id="Wound" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Poison.png" id="Poison" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Immobilize.png" id="Immobilize" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Disarm.png" id="Disarm" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Stun.png" id="Stun" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Muddle.png" id="Muddle" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Doom.png" id="Doom" class="condition" ondragstart="dragstartHandler(event)">
-				<img src="./Images/Conditions/Plague.png" id="Plague" class="condition" ondragstart="dragstartHandler(event)">
-			</div>
-
-			<!--Enemies 02-->
+			<!--Enemy Standees-->
 			<div class="box-tall" id="Enemy_Container" style="height:100vh; justify-content:flex-start;">
 				<div class="box-long" style="column-gap:10px;">
 					<select name="enemies" id="Enemy_Selector"></select>
@@ -154,9 +114,37 @@
 				</div>
 				<div class="box-enemy" id="Enemy_Box" style="position:relative;"></div>
 			</div>
+
 		</div>
 
+		<!--Elements-->
+		<div class="box-tall">
+			<div class="box-tall" style="row-gap:10px;">
+				<!--Strong-->
+				<div class="element-box" id="Strong" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
+				<div class="box-long" style="height:50px;width:250px;">
+					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Waning', 'Strong')" style="width:50px;height:50px; cursor:pointer;">
+					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Strong', 'Waning')" style="width:50px;height:50px; cursor:pointer; rotate:180deg;">
+				</div>
+				<!--Waning-->
+				<div class="element-box" id="Waning" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
+				<div class="box-long" style="height:50px;width:250px;">
+					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Inert', 'Waning')" style="width:50px;height:50px; cursor:pointer;">
+					<img src="./Images/Icons/Arrow.png" onclick="moveElementsFrom('Waning', 'Inert')" style="width:50px;height:50px; cursor:pointer; rotate:180deg;">
+				</div>
+				<!--Inert-->
+				<div class="element-box" id="Inert" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
+					<img src="./Images/Icons/Elements/Fire.png" id="Fire" class="element" ondragstart="dragstartHandler(event)">
+					<img src="./Images/Icons/Elements/Ice.png" id="Ice" class="element" ondragstart="dragstartHandler(event)">
+					<img src="./Images/Icons/Elements/Grass.png" id="Grass" class="element" ondragstart="dragstartHandler(event)">
+					<img src="./Images/Icons/Elements/Wind.png" id="Wind" class="element" ondragstart="dragstartHandler(event)">
+					<img src="./Images/Icons/Elements/Dark.png" id="Dark" class="element" ondragstart="dragstartHandler(event)">
+					<img src="./Images/Icons/Elements/Light.png" id="Light" class="element" ondragstart="dragstartHandler(event)">
+				</div>
+			</div>
+		</div>
 	</div>
+
 	<script src="./Player.js"></script>
 	<script src="./Condition.js"></script>
 	<script src="./EnemyStandee.js"></script>
