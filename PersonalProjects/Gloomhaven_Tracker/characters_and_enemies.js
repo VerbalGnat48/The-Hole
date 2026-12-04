@@ -244,21 +244,25 @@ function addSummon() {
 	var health = 0;
 	var shield = 0;
 	
-	//
+	//Add to Arrays
 	summon = summons.find(user => user[3] === summonName);
 	selected_summons.push(new Summon(summon) );
 	var old = summon;
 	summon = selected_summons.at(-1);
+	summon.name = summon.name + "_" + summonNumber;
+	if (inRound) {
+		all_people.push(summon);
+	}
 
 	summonBoxContainer.innerHTML = `
 	<div class="box-long" style="column-gap:5px;">
 		<div class="box-tall" id="${summon.name}" style="position:relative">
 			<img src="${summonSrc}" id="${summon.name + '_Image'}" class="summon-image">
-			<img class="enemy-delete" onclick="removeStandee(${summon.name})">
-			<img class="summon-attack" id="${summon.name + '_Attack_Btn'}" onclick="Attack(this.id)">
+			<img class="enemy-delete" onclick="removeSummon(${summon.name})">
+			<img class="summon-attack" id="${summon.name + '_Attack_Btn_'}" onclick="Attack(this.id)">
 			<div class="box-long" style="column-gap:5px;">
 				<div class="box-long" style="column-gap:5px;">
-					<p id="${summon.name + '_Attack'}" style="margin:5px; font-size:24px;">2</p>
+					<p id="${summon.name + '_Attack'}" style="margin:5px; font-size:24px;">${summon.attack}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
@@ -358,7 +362,7 @@ function addEnemy(array_type) {
 	}
 	//Carter
 	if (random === 3) {
-		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Carter" + ".png";
+		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Carter_02" + ".png";
 	}
 	//Ian
 	if (random === 4) {

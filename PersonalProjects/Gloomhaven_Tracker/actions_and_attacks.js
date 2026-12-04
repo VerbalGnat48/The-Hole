@@ -2,6 +2,7 @@
 // Actions
 //
 var enemyAttack = false;
+var summonAttack = false;
 var attacker = null;
 
 function Attack(Id) {
@@ -10,8 +11,14 @@ function Attack(Id) {
 	var splitCount = Id.split("_").length - 1;
 	var action;
 
-	//If >2 then Enemy
-	if (splitCount > 2) {
+	//Base Values
+	enemyAttack = false;
+	summonAttack = false;
+	attacker = null;
+	attackerType = null;
+
+	//If Enemy
+	if (splitCount === 3) {
 		action = Id.split("_")[2].slice(1);
 		var attackValue = document.getElementById(name + "_" + Id.split("_")[1] + "_" + Id.split("_")[2]);
 		enemyAttack = true;
@@ -23,13 +30,18 @@ function Attack(Id) {
 		}
 	}
 
-	//If <2 then Player
-	else {
-		var action = Id.split("_")[1];
+	//If Player
+	else if (splitCount === 2) {
+		action = Id.split("_")[1];
 		var attackValue = document.getElementById(name + "_" + action);
-		enemyAttack = false;
-		attacker = null;
-		attackerType = null;
+	}
+
+	//If Summon
+	else if (splitCount === 4) {
+		action = Id.split("_")[2];
+		var attackValue = document.getElementById(name + "_" + Id.split("_")[1] + "_" + Id.split("_")[2]);
+		summonAttack = true;
+		attacker = name;
 	}
 
 	//Set Cursor
@@ -339,12 +351,26 @@ document.addEventListener('click', function(event) {
 		//Overalls
 		var target; var health; var healthValue; var applied_conditions = [];
 
-		//If Enemy Attacking Player
+		//If Enemy Attacking Player or Summon
 		if (enemyAttack) {
-			//Get Player Health
-			target = document.getElementById(clickedElement.parentElement.parentElement.id);
-			health = document.getElementById(target.id + "_Health");
-			healthValue = health.textContent;
+			//If Player
+			if (selected_characters.find(user => user.name === clickedElement.id.split("_")[0]) ) {
+				//Get Player Health
+				target = document.getElementById(clickedElement.parentElement.parentElement.id);
+				health = document.getElementById(target.id + "_Health");
+				healthValue = health.textContent;
+			}
+
+			//If Summon
+			var summonName = clickedElement.id.split("_")[0] + "_" + clickedElement.id.split("_")[1];
+			if (selected_summons.find(user => user.name === summonName) ) {
+				//Get Summon Health
+				target = document.getElementById(clickedElement.parentElement.id);
+				health = document.getElementById(target.id + "_Health");
+				healthValue = health.textContent;
+			}
+
+
 
 			//Get Target in enemy_stat_cards array for refernce
 			var index = 0;
@@ -364,6 +390,20 @@ document.addEventListener('click', function(event) {
 			else if (attackerType === 2) {
 				applied_conditions.push(getStatConditions(enemy_stat_cards[index].eCon01) );
 				applied_conditions.push(getStatConditions(enemy_stat_cards[index].eCon02) );	
+			}
+		}
+
+		//If Summon Attacking Enemy
+		else if (summonAttack) {
+			//Get Enemy Helath
+			target = document.getElementById(clickedElement.parentElement.id);
+			health = document.getElementById(target.id + "_Health");
+			healthValue = health.textContent;
+
+			//Status Condition
+			summon = selected_summons.find(user => user.name.includes(attacker) );
+			if (summon.condition !== 0) {
+				applied_conditions.push(summon.condition)
 			}
 		}
 
@@ -540,7 +580,7 @@ document.addEventListener('click', function(event) {
 	}
 
 	//Don't Reset if in Condition Mode
-	else if (!clickedElement.id.includes("Image") && !clickedElement.id.includes("Condition") && !conditions.find(name => name === clickedElement.id) ) {
+	else if (!clickedElement.id.includes("Image") && !clickedElement.id.includes("Btn") && !clickedElement.id.includes("Condition") && !conditions.find(name => name === clickedElement.id) ) {
 		//Reset
 		document.documentElement.style.cursor = "default";
 		conditionMod = null;

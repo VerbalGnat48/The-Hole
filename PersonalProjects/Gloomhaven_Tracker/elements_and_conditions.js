@@ -51,10 +51,10 @@ function getRandomElement() {
 
 const conditions = [
 	["Positive", ["Safeguard", "Ward", "Invisible", "Strengthen"] ],
-	["Negative", ["Wound", "Poison", "Immobilize", "Disarm", "Stun", "Muddle", "Plague", "Doom"] ],
+	["Negative", ["Wound", "Poison", "Immobilize", "Disarm", "Stun", "Muddle", "Plague", "Doom", "Target"] ],
 ];
 
-const permanant_conditions = ["Wound", "Poison", "Doom", "Plague", "Safeguard", "Ward"];
+const permanant_conditions = ["Wound", "Poison", "Doom", "Plague", "Safeguard", "Ward", "Target"];
 
 function makeStatCardsConditions(enemy, enemyType, conNum) {
 	//Get Enemy Stat Column to Apply Condition to
@@ -161,6 +161,15 @@ function addCondition(conBox, condition, target, plagueTime) {
 		//If turing turn set timer so that condition lasts until end of next turn
 		if (highlightedTarget && name === highlightedTarget.id) {
 			timer = 2;
+		}
+		//If highlighted target has summons do their timers on targets turn
+		if (highlightedTarget) {
+			for (p=0; p<selected_summons.length; p++) {
+				var summon = selected_summons[p];
+				if (summon.name === name && summon.owner === highlightedTarget.id) {
+					timer = 2;
+				}
+			}
 		}
 		//Make condition functionally permanent
 		if (permanant_conditions.includes(condition.id) ) {

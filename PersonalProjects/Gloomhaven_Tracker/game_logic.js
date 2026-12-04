@@ -55,6 +55,27 @@ function removeStandee(element) {
 }
 
 
+
+function removeSummon(element) {
+	//Get Id
+	var Id = element.id;
+
+	//Remove from all_people
+	if (all_people.length !== 0) {
+		all_people = all_people.filter(user => user.name !== Id);
+	}
+
+	//Remove from selected)summons
+	if (selected_summons.length !== 0) {
+		selected_summons = selected_summons.filter(user => user.name !== Id);
+	}
+
+	//Remove
+	element.parentElement.remove();
+}
+
+
+
 function removeCard(element) {
 	//Get Id
 	var Id = element.id;
@@ -173,6 +194,19 @@ function startRound() {
 		target.textContent = health;
 	}
 
+	//Do Wound for Players Summons
+	for (i=0; i<selected_summons.length; i++) {
+		if (selected_summons[i].owner === person.name && selected_summons[i].negCons.find(con => con.name == "Wound") ) {
+			var target = document.getElementById(selected_summons[i].name + "_Health");
+			var health = Number(target.textContent);
+			if (health > 0) {
+				health--;
+			}
+			target.textContent = health;
+		}
+	}
+	
+
 	//
 	inRound = true;
 }
@@ -212,6 +246,9 @@ function startingScores() {
 
 	//Set Action Array
 	setActionArray(score_array[0]);
+
+	//Add Summons
+	all_people.push(...selected_summons);
 }
 
 
@@ -238,6 +275,27 @@ function nextAction() {
 						removeCondition(person.negCons, person.negCons[i].name, person.name);
 					}
 				}
+
+				//If Target Summon
+				for (k=0; k<selected_summons.length; k++) {
+					var summon = selected_summons[k];
+					if (summon.owner === person.name) {
+						//Pos
+						for (let i = summon.posCons.length - 1; i >= 0; i--) {
+							summon.posCons[i].timer--;
+							if (summon.posCons[i].timer === 0) {
+								removeCondition(summon.posCons, summon.posCons[i].name, summon.name);
+							}
+						}
+						//Neg
+						for (let i = summon.negCons.length - 1; i >= 0; i--) {
+							summon.negCons[i].timer--;
+							if (summon.negCons[i].timer === 0) {
+								removeCondition(summon.negCons, summon.negCons[i].name, summon.name);
+							}
+						}
+					}
+				}
 			}
 
 			//Unhighlight Current Card
@@ -250,7 +308,7 @@ function nextAction() {
 
 			if (score_array.length > 1) {
 				//If next card has a different score
-				if (score_array[0][1] != score_array[1][1] || score_array[0][0] != score_array[1][0]) {
+				if (score_array[0][1] != score_array[1][1]) { // || score_array[0][0] != score_array[1][0]) {
 					var previous_scorer = score_array[0][0];
 					score_array.shift();
 
@@ -300,6 +358,18 @@ function nextAction() {
 					}
 					target.textContent = health;
 				}
+
+				//Do Wound for Players Summons
+				for (i=0; i<selected_summons.length; i++) {
+					if (selected_summons[i].owner === person.name && selected_summons[i].negCons.find(con => con.name == "Wound") ) {
+						var target = document.getElementById(selected_summons[i].name + "_Health");
+						var health = Number(target.textContent);
+						if (health > 0) {
+							health--;
+						}
+						target.textContent = health;
+					}
+				}
 				
 				//Set Actions
 				setActionArray(score_array[0]);
@@ -327,8 +397,16 @@ function nextAction() {
 				var target = document.getElementById(all_people[i].name + "_Health");
 				var health = Number(target.textContent);
 				if (health === 0) {
-					var standee = document.getElementById(all_people[i].name);
-					removeStandee(standee);
+					//Enemy
+					if (enemy_standees.find(user => user.name === all_people[i].name) ) {
+						var standee = document.getElementById(all_people[i].name);
+						removeStandee(standee);
+					}
+					//Summon
+					if (selected_summons.find(user => user.name === all_people[i].name) ) {
+						var summon = document.getElementById(all_people[i].name);
+						removeSummon(summon);
+					}
 				}
 			}
 
@@ -356,6 +434,7 @@ function nextAction() {
 					break;
 				}
 			}
+
 		}
 	}
 }
@@ -446,33 +525,25 @@ document.addEventListener('keydown', (event) => {
 		var Id = highlightedTarget.id;
 		var name = Id.split("_")[0];
 		var person = all_people.find(user => user.name === Id);
-		var splitCount = Id.split("_").length - 1;
-		var action;
 
-		//If = 1 then Enemy
-		if (splitCount == 1) {
+		//If Enemy
+		if (enemy_standees.find(user => user.name === Id) ) {
+			//Get enemy type
 			var type = "n";
-			if (person.type === 2) {
+			//If Elite set elite
+			if (person.type === "1") {
 				type = "e";
 			}
-			var attackValue = document.getElementById(name + "_Action_" + type + "Attack");
-			enemyAttack = true;
-			attacker = name;
+			var attackValue = document.getElementById(name + "_Action_" + type + "Attack_Btn" );
 		}
 
-		//If = 0 then Player
+		//If then Player
 		else {
-			var attackValue = document.getElementById(name + "_Attack");
-			enemyAttack = false;
-			attacker = null;
+			var attackValue = document.getElementById(name + "_Attack_Btn");
 		}
 
-		//Set Cursor
-		document.documentElement.style.cursor = `url("${ './Images/Icons/Cursors/Attack_Cursor.png' }"), auto`;
-		follower.innerText = attackValue.textContent;
-		follower.style.display = "block";
-
-		attackMode = true;
+		//Attack
+		Attack(attackValue.id);
 	}
 
 
