@@ -753,3 +753,40 @@ function makeEnemyScoreCards() {
 //	makeEnemyScoreCard("", , "", "", "", false);
 }
 
+//////////////////////////////
+// Scenarios
+//
+const scenarios = [
+	[0, "Training Course",				["CityGuard"] ],
+	[1, "Bandit Camp", 					["BanditArcher", "BanditScout"] ],
+	[2, "Ruinous Crypt",				["Cultist", "EarthDemon", "FrostDemon", "LivingBones", "NightDemon"] ],
+	[3, "Frozen Hlllow", 				["FrostDemon", "Hound", "LivingSpirit"] ],
+	[4, "Crypt pf the Damned", 			["BanditArcher", "Cultist", "EarthDemon", "LivingBones", "WindDemon"] ],
+	[5, "Forgotten Crypt", 				["Cultist", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
+	[6, "Decaying Crypt", 				["CrystalRot", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
+	[7, "Black Barrow", 				["BanditArcher", "BanditScout", "LivingBones"] ],
+	[8, "Barrow Lair", 					["BanditCommander", "BanditArcher", "LivingBones", "LivingCorspe"] ],																//
+	[9, "Ruinous Rift", 				["ChaosDemon", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],									//
+	[10, "MountainPass", 				["EarthDemon", "InoxArcher", "InoxGuard", "WindDemon"] ],
+	[11, "RitualChamber", 				["Cultist", "LivingBones", "LivingCorpse", "NightDemon", "SunDemon"] ],
+	[12, "Inox Encapment", 				["InoxArcher", "InoxGuard", "InoxPriest"] ],
+	[13, "Icecrag Ascent", 				["Hound", "RendingDrake", "SpittingDrake"] ],
+	[14, "Echo Chamber", 				["LivingSpirit", "Ooze", "RendingDrake"] ],
+	[15, "Plane of Elemental Power", 	["EarthDemon", "FlameDemon", "FrostDemon", "SunDemon"] ],
+	[16, "Diamond Mine", 				["MerclilessTaskmaster", "BanditArcher", "BanditScout", "Hound", "VermlingScout"] ],												//
+	[17, "Demonic Rift", 				["CityGuard", "EarthDemon", "NightDemon", "WindDemon"] ],
+	[18, "Investigation", 				["BanditScout", "CityArcher", "CityGuard", "Hound"] ],
+	[19, "MilitaryOutpost", 			["ChaosDemon", "CityArcher", "CityGuard", "Hound"] ],
+	[20, "Gloomhaven Warehous", 		["InoxBodyguard", "CrystalRot", "LivingBones", "LivingCorpse"] ],																	//
+	[21, "The Ghost Fortress", 			["AncientArtillery", "CityArcher", "CityGuard", "Hound"] ],
+	[22, "Doomeannon Demolition", 		["AncientArtillery", "FlameDemon", "FrostDemon", "LivingCorpse", "SunDemon"] ],
+	[23, "Gloomhaven Square A", 		["Jekserah", "CityArcher", "CityGuard", "EarthDemon", "NightDemon", "Cultist", "LivingBones", "LivingCorpse"] ],					//
+	[24, "Gloomhaven Square B", 		["FirstShiledHarmon", "CityArcher", "CityGuard", "LivingBones", "LivingCorpse"] ],													//
+	[25, "Gloomhaven Battlements A", 	["ThePrimeDemon", "CityArcher", "CityGuard", "Cultist", "LivingBones", "EarthDemon", "FlameDemon", "FrostDemon", "WindDemon"] ],	//
+	[26, "Gloomhaven Battlements B", 	["FirstShieldHarmon", "AncientArtillery", "CityArcher", "CityGuard", "FrostDemon", "WindDemon"] ],									//
+	[27, "Infernal Throne", 			["ThePrimeDemon", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],								//
+	[28, "Temple of the Seer", 			["CaveBear", "LivingSpirit", "SpittingDrake", "StoneConstruct"] ],
+	[29, "Scorched Summit", 			["TheElderDrake", "RendingDrake", "SpittingDrake"] ],																				//
+	[30, "Shrine of the Depths", 		["DeepTerror", "LurkerSoldier", "Ooze"] ],
+	[, , [] ],
+];

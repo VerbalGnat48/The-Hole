@@ -276,6 +276,15 @@ function applyCardAttackAction() {
 			}
 		}
 
+		//To Shield
+		if (action.includes("Shield") ) {
+			var enemy = document.getElementById(highlightedTarget.id + "_Shield");
+			var total = Number(action.replace("Shield ", "") );
+			for (t=0; t<total; t++) {
+				enemy.textContent = Number(enemy.textContent) + 1;
+			}
+		}
+
 		//Self
 		else if (action.includes("Self") ) {
 			//Get new condition
