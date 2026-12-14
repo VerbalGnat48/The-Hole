@@ -4,13 +4,14 @@
 	<title>Gloomhaven Character and Enemy Tracker</title>
 	<link rel="stylesheet" href="gloom.css">
 </head>
-<body>
+<body onload="characterPageSetup()">
 	<div class="page-container" style="row-gap:25px;">
 		<!--Characters-->
-		<div class="box-container">
-			<h1 style="font-family:PirataOne;">Characters</h1>
-		</div>
+
 		<!--Base Characters-->
+		<div class="box-container">
+			<h1 style="font-family:PirataOne;">Base Characters</h1>
+		</div>
 		<div class="box-container" style="column-gap:25px; row-gap:25px;">
 			<!--Bruiser-->
 			<div class="box-tall" id="Bruiser_Box" data-selected="false" data-level="1" style="position:relative;">
@@ -109,20 +110,33 @@
 			</div>
 		</div>
 
-		<!--Begin Button-->
+		<!--Begin Button and Conditions-->
 		<div class="box-container">
 			<div class="box-tall" style="row-gap:20px;">
-				<select name="imbument" id="Imbuements">
-					<option value="0">Imbuement 0</option>
-					<option value="1">Imbuement 1</option>
-					<option value="2">Imbuement 2</option>
-				</select>
-				<button class="box" onclick="createGame()">Start</button>
+				<div class="box-long" style="column-gap:10px;">
+					<h1 style="font-family:PirataOne;">Pick a Scenario:</h1>
+					<select name="scenario" id="Scenario_Selector"></select>
+				</div>
+				<div class="box-long" style="column-gap:10px;">
+					<h1 style="font-family:PirataOne;">Game Difficulty Level:</h1>
+					<select name="imbument" id="Imbuements">
+						<option value="0">Imbuement 0</option>
+						<option value="1">Imbuement 1</option>
+						<option value="2">Imbuement 2</option>
+					</select>
+				</div>
+				<div class="box-long" style="column-gap:10px;">
+					<h1 style="font-family:PirataOne;">Start:</h1>
+					<button class="box" onclick="createGame()">Start</button>
+				</div>
 			</div>
 		</div>
 		<br>
 
 		<!--None Base Characters-->
+		<div class="box-container">
+			<h1 style="font-family:PirataOne;">Unlockable Characters</h1>
+		</div>
 		<div class="box-container" style="column-gap:25px; row-gap:25px;">
 			<!--Berserker-->
 			<div class="box-tall" id="Berserker_Box" data-selected="false" data-level="1" style="position:relative;">

@@ -193,6 +193,7 @@ function flipModifierDeck() {
 			//Curse
 			else {
 				document.getElementById("Curse_Counter").textContent = Number(document.getElementById("Curse_Counter").textContent) - 1;
+				curses--;
 			}
 
 			//Remove

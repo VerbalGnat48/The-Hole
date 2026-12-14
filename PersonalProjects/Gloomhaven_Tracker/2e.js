@@ -765,7 +765,7 @@ const scenarios = [
 	[5, "Forgotten Crypt", 				["Cultist", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
 	[6, "Decaying Crypt", 				["CrystalRot", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
 	[7, "Black Barrow", 				["BanditArcher", "BanditScout", "LivingBones"] ],
-	[8, "Barrow Lair", 					["BanditCommander", "BanditArcher", "LivingBones", "LivingCorspe"] ],																//
+	[8, "Barrow Lair", 					["BanditCommanderBoss", "BanditArcher", "LivingBones", "LivingCorspe"] ],																//
 	[9, "Ruinous Rift", 				["ChaosDemon", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],									//
 	[10, "MountainPass", 				["EarthDemon", "InoxArcher", "InoxGuard", "WindDemon"] ],
 	[11, "RitualChamber", 				["Cultist", "LivingBones", "LivingCorpse", "NightDemon", "SunDemon"] ],
@@ -773,20 +773,90 @@ const scenarios = [
 	[13, "Icecrag Ascent", 				["Hound", "RendingDrake", "SpittingDrake"] ],
 	[14, "Echo Chamber", 				["LivingSpirit", "Ooze", "RendingDrake"] ],
 	[15, "Plane of Elemental Power", 	["EarthDemon", "FlameDemon", "FrostDemon", "SunDemon"] ],
-	[16, "Diamond Mine", 				["MerclilessTaskmaster", "BanditArcher", "BanditScout", "Hound", "VermlingScout"] ],												//
+	[16, "Diamond Mine", 				["MerclilessTaskmasterBoss", "BanditArcher", "BanditScout", "Hound", "VermlingScout"] ],												//
 	[17, "Demonic Rift", 				["CityGuard", "EarthDemon", "NightDemon", "WindDemon"] ],
 	[18, "Investigation", 				["BanditScout", "CityArcher", "CityGuard", "Hound"] ],
 	[19, "MilitaryOutpost", 			["ChaosDemon", "CityArcher", "CityGuard", "Hound"] ],
-	[20, "Gloomhaven Warehous", 		["InoxBodyguard", "CrystalRot", "LivingBones", "LivingCorpse"] ],																	//
+	[20, "Gloomhaven Warehous", 		["InoxBodyguardBossC", "CrystalRot", "LivingBones", "LivingCorpse"] ],																	//
 	[21, "The Ghost Fortress", 			["AncientArtillery", "CityArcher", "CityGuard", "Hound"] ],
 	[22, "Doomeannon Demolition", 		["AncientArtillery", "FlameDemon", "FrostDemon", "LivingCorpse", "SunDemon"] ],
-	[23, "Gloomhaven Square A", 		["Jekserah", "CityArcher", "CityGuard", "EarthDemon", "NightDemon", "Cultist", "LivingBones", "LivingCorpse"] ],					//
-	[24, "Gloomhaven Square B", 		["FirstShiledHarmon", "CityArcher", "CityGuard", "LivingBones", "LivingCorpse"] ],													//
-	[25, "Gloomhaven Battlements A", 	["ThePrimeDemon", "CityArcher", "CityGuard", "Cultist", "LivingBones", "EarthDemon", "FlameDemon", "FrostDemon", "WindDemon"] ],	//
-	[26, "Gloomhaven Battlements B", 	["FirstShieldHarmon", "AncientArtillery", "CityArcher", "CityGuard", "FrostDemon", "WindDemon"] ],									//
-	[27, "Infernal Throne", 			["ThePrimeDemon", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],								//
+	[23, "Gloomhaven Square A", 		["JekserahBossC", "CityArcher", "CityGuard", "EarthDemon", "NightDemon", "Cultist", "LivingBones", "LivingCorpse"] ],					//
+	[24, "Gloomhaven Square B", 		["FirstShieldHarmonBossC", "CityArcher", "CityGuard", "LivingBones", "LivingCorpse"] ],													//
+	[25, "Gloomhaven Battlements A", 	["ThePrimeDemonBoss", "CityArcher", "CityGuard", "Cultist", "LivingBones", "EarthDemon", "FlameDemon", "FrostDemon", "WindDemon"] ],	//
+	[26, "Gloomhaven Battlements B", 	["FirstShieldHarmonBossC", "AncientArtillery", "CityArcher", "CityGuard", "FrostDemon", "WindDemon"] ],									//
+	[27, "Infernal Throne", 			["ThePrimeDemonBoss", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],								//
 	[28, "Temple of the Seer", 			["CaveBear", "LivingSpirit", "SpittingDrake", "StoneConstruct"] ],
-	[29, "Scorched Summit", 			["TheElderDrake", "RendingDrake", "SpittingDrake"] ],																				//
+	[29, "Scorched Summit", 			["TheElderDrakeBoss", "RendingDrake", "SpittingDrake"] ],																				//
 	[30, "Shrine of the Depths", 		["DeepTerror", "LurkerSoldier", "Ooze"] ],
-	[, , [] ],
+	[31, "Decrepit Wood", 				["BlackImp", "DeepTerror", "GiantViper", "HarrowerInfester"] ],
+	[32, "Savvas Armory", 				["EarthDemon", "FlameDemon", "ForstDemon", "SavvasIceStorm", "SavvasLavafflow", "WindDemon"] ],
+	[33, "Ancient Defense Network", 	["CaveBear", "FlameDemon", "ForestImp", "LivingCorpse", "StoneConstruct"] ],
+	[34, "Timeworn Tomb", 				["AncientArtillery", "LivingCorpse", "LivingSpirit", "StoneConstruct"] ],
+	[35, "Realm of the Voice", 			["DeepTerror", "LivingSpirit", "NightDemon", "WindDemon"] ],
+	[36, "Abandoned Sewers", 			["GiantViper", "Ooze", "VermlingScout"] ],
+	[37, "Deep Ruins", 					["AncientArtillery", "CrystalRot", "LivingBones", "LivingSpirit", "StoneConstruct"] ],
+	[38, "Drake Nest", 					["FlameDemon", "RendingDrake", "SpittingDrake"] ],
+	[39, "Vibrant Grotto", 				["CaveBear", "EarthDemon", "ForestImp", "InoxPriest"] ],
+	[40, "Wetlands Ambush", 			["EarthDemon", "FlameDemon", "FrostDemon", "SavvasIceStorm", "SavvasLavaflow", "WindDemon"] ],
+	[41, "Ancient Cistern", 			["BlackImp", "LivingCorpse", "Ooze", "NightDemon"] ],
+	[42, "Secluded Valley", 			["CaveBear", "CityGuard", "ForestImp", "Hound", "StoneConstruct"] ],
+	[43, "Chasing Secrets", 			["CandlekeeperTriceBossC", "CityGuard", "Hound", "StoneConstruct"] ],																	//
+	[44, "Temple of the Elements", 		["Cultist", "EarthDemon", "FlameDemon", "FrostDemon", "LivingBones", "WindDemon"] ],
+	[45, "Plane of Night", 				["BlackImp", "DeepTerror", "NightDemon"] ],
+	[46, "Doom Trench", 				["CityGuard", "FrostDemon", "LivingCorpse", "DeepTerror", "HarrowerInfester", "LurkerSoldier"] ],
+	[47, "Slave Pens", 					["CityArcher", "EarthDemon", "LivingCorpse", "InoxArcher", "InoxGuard", "InoxPriest", "StoneConstruct"] ],
+	[48, "Treacherous Divide", 			["CityGuard", "WindDemon", "LivingCorpse", "CaveBear", "Cultist", "FrostDemon", "LivingBones", "SpittingDrake"] ],
+	[49, "Tribal Assult", 				["Hound", "InoxArcher", "InoxGuard", "InoxPriest"] ],
+	[50, "Nightmare Peak", 				["TheWingedHorrorBoss", "CityGuard", "FlameDemon", "LivingBones", "FrostDemon", "NightDemon", "SavvasIcestorm", "WindDemon"] ],			//
+	[51, "Lair of the Unseeing Eye", 	["TheSightlessEyeBoss", "CityArcher", "SunDemon", "LivingCorpse", "DeepTerror", "HarrowerInfester", "LurkerSoldier"] ],					//
+	[52, "Shadow Weald", 				["TheDarkRiderBossC", "CityGuard", "NightDemon", "LivingBones", "EarthDemon", "ForestImp", "HarrowerInfester"] ],							//
+	[53, "Shrine of Strength", 			["FrostDemon", "HarrowerInfester", "SavvasIcestorm", "StoneConstruct", "WindDemon"] ],
+	[54, "The Void", 					["CityArcher", "CityGuard", "FrostDemon", "NightDemon", "LivingBones", "LivingCorpse", "BlackImp", "ChaosDemon", "Cultist", "HarrowerInfester", "VermlingScout"] ],
+	[55, "The Last Stand", 				["CityArcher", "CityGuard", "EarthDemon", "WindDemon", "LivingBones", "LivingCorpse", "BlackImp", "ChaosDemon", "DeepTerror", "HarrowerInfester", "VermlingScout"] ],
+	[56, "The Gloom", 					["TheGloomBossC", "BlackImp", "ChaosDemon", "DeepTerror", "HarrowerInfester"] ],															//
+	[57, "Cyrstal Basement", 			["CrystalRot", "GiantViper", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
+	[58, "Palace of Ice", 				["CaveBear", "FrostDemon", "HarrowerInfester", "LivingSpirit"] ],
+	[59, "Foggy Thicket", 				["All"] ],
+	[60, "Bandit's Wood", 				["BanditArcher", "BanditScout", "Hound", "RendingDrake"] ],
+	[61, "Dangerous Grove", 			["CaveBear", "ForestImp", "Hound"] ],
+	[62, "Alchemy Lab", 				["CaveBear", "GiantViper", "Hound", "Ooze", "SpittingDrake"] ],
+	[63, "Fading Lighthouse", 			["FlameDemon", "FrostDemon", "GiantViper", "Ooze"] ],
+	[64, "Roots of Chaos", 				["ChaosDemon", "EarthDemon", "FlameDemon", "FrostDemon", "NightDemon", "SunDemon", "WindDemon"] ],
+	[65, "Hero's Mausoleum", 			["CrystalRot", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
+	[66, "A Friend in Need", 			["BanditArcher", "BanditScout", "CaveBear", "Hound"] ],
+	[67, "Tenple of the Eclipse", 		["TheColorlessBossC", "AncientArtillery", "NightDemon", "StoneConstruct", "SunDemon"] ],													//
+	[68, "Sunken Vessel", 				["FrostDemon", "LivingSpirit", "LurkerSoldier"] ],
+	[69, "Corrupted Cove", 				["BlackImp", "DeepTerror", "LurkerSoldier", "Ooze"] ],
+	[70, "Underwater Lagoon", 			["ForestImp", "Ooze", "RendingDrake"] ],
+	[71, "Clockwork Factory", 			["AncinetArtillery", "LivingSpirit", "Ooze", "StoneConstruct"] ],
+	[72, "Well of the Unfortunate", 	["ForestImp", "LivingSpirit", "StoneConstruct", "VermlingPriest", "VermlingScout"] ],
+	[73, "Chained Isle", 				["LivingSpirit", "NightDemon", "WindDemon"] ],
+	[74, "Windswept Highlands", 		["SpittingDrake", "SunDemon", "WindDemon"] ],
+	[75, "Rockslide Ridge", 			["AncientArtillery", "Hound", "InoxArcher", "InoxGuard", "InoxPriest"] ],
+	[76, "Oozing Grove", 				["ForestImp", "GinatViper", "Ooze"] ],
+	[77, "Harrower Hive", 				["GiantViper", "HarrowerInfester", "LivingBones", "NightDemon"] ],
+	[78, "Vault of Screts", 			["AncientArtillery", "CityGuard", "Hound", "StoneConstruct"] ],
+	[79, "Lurker Assault", 				["LurkerSoldier", "SavvasIceStorm", "FrostDemon", "WindDemon"] ],
+	[80, "Lost Temple", 				["TheBetrayrerBossC", "GiantViper", "StoneConstruct"] ],																					//
+	[81, "Overgrown Graveyard", 		["CrystalRot", "LivingBones", "LivingCorpse", "LivingSpirit"] ],
+	[82, "Syndicate Hideout", 			["BanditArcher", "BanditScout", "Cultist", "LivingBones", "GiantViper"] ],
+	[83, "Lost Island", 				["CaveBear", "VermlingPriest", "VermlingScout"] ],
+	[84, "Wild Melee", 					["BanditAcrher", "BanditScout", "CaveBear", "Hound", "LivingSpirit"] ],
+	[85, "Corssroads Station", 			["BlackImp", "CityGuard", "EarthDemon", "HarrowerInfester"] ],
+	[86, "Magman Pit", 					["FlameDemon", "InoxArcher", "InoxGuard", "VermlingScout"] ],
+	[87, "Sulfer Mine", 				["Hound", "InoxPriest", "VermlingScout"] ],
+	[88, "Arcane Library", 				["CaveBear", "ForestImp", "StoneConstruct"] ],
+	[89, "Community Service", 			["BlackImp", "GiantViper", "LivingCorpse", "RendingDrake"] ],
+	[90, "Burning Mountain", 			["EarthDemon", "FlameDemon", "StoneConstruct"] ],
+	[91, "Shadows Within", 				["Cultist", "FlameDemon", "Hound", "LivingBones", "LivingSpirit"] ],
+	[92, "Chronal Anchor", 				["ChoasDemon", "EarthDemon", "FlameDemon", "FrostDemon", "WindDemon"] ],
+	[93, "Harried Village", 			["CaveBear", "LurkerSoldier", "VermlingPriest", "VermlingScout"] ],
+	[94, "A Watery Rescue", 			["FrostDemon", "LurkerSoldier", "Ooze"] ],
+	[95, "Cargo Ship", 					["BanditArcher", "BanditScout", "DeepTerror", "LurkerSoldier"] ],
+	[96, "Back Alley Brawl", 			["BanditArcher", "CityArcher", "CityGuard", "EarthDemon", "FlameDemon", "InoxGuard", "SavvasLavaflow"] ],
+	[97, "Vermling Camp", 				["CaveBear", "Hound", "VermlingPriest", "VermlingScout"] ],
+	[98, "Metamorphic Fault", 			["DeepTerror", "EarthDemon", "FlameDemon", "SavvasLavaflow"] ],
+	[99, "Sinistering Forge", 			["AncientArtillery", "BlackImp", "ChaosDemon", "HarrowerInfester"] ],
+	[100, "Silence Falls", 				["ChaosDemon", "CrystalRot", "LivingBones", "LivingCorpse"] ],
+	[101, "Custom", 					["All"] ],
 ];

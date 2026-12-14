@@ -356,7 +356,7 @@ document.addEventListener('click', function(event) {
 	const isCtrlOrCmd = event.ctrlKey || event.metaKey;
 
 	//If Attack Mode
-	if (attackMode && !clickedElement.id.includes("Btn") && clickedElement.id.includes("Image") ) {
+	if (attackMode && !conditionsMode && !clickedElement.id.includes("Btn") && clickedElement.id.includes("Image") ) {
 		//Overalls
 		var target; var health; var healthValue; var applied_conditions = [];
 

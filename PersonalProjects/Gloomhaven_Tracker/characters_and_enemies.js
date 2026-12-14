@@ -307,11 +307,18 @@ var highlightedTarget;
 function makeEnemyList() {
 	//Make Enemy Selection List
 	var father = document.getElementById("Enemy_Selector");
+
+	var tempString = sessionStorage.getItem("SL");
+	var SN = JSON.parse(tempString)
+
+	//Only put enemies that the scenario allows for
 	for (i=0; i<normal_enemies.length; i++) {
-		const option = document.createElement("option");
-		option.value = i;
-		option.text = normal_enemies[i][0];
-		father.appendChild(option);
+		if (scenarios[SN][2].includes(normal_enemies[i][0]) || scenarios[SN][2].includes("All") ) {
+			var option = document.createElement("option");
+			option.value = i;
+			option.text = normal_enemies[i][0];
+			father.appendChild(option);
+		}
 	}
 
 	//Make Enemy Level List

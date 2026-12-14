@@ -117,11 +117,27 @@ document.addEventListener('input', (event) => {
 
 //Setting Up the Battale Page
 addEventListener('change', (event) => {
+	//Enemy Difficulty Level
 	if (event.target.id === "Imbuements") {
 		imbuementLevel = event.target.value;
 		sessionStorage.setItem("IL", imbuementLevel);
 	}
+
+	//Scenario Number
+	if (event.target.id === "Scenario_Selector") {
+		scenarioLevel = event.target.value;
+		sessionStorage.setItem("SL", scenarioLevel);
+	}
 });
+
+
+function characterPageSetup() {
+	var list = document.getElementById("Scenario_Selector");
+	for (i=0; i<scenarios.length; i++) {
+		var newOption = new Option(scenarios[i][0] + ": " + scenarios[i][1], scenarios[i][0]);
+		list.add(newOption);
+	}
+}
 
 
 //Game Setup
