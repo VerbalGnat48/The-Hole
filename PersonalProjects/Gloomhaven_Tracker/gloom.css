@@ -81,8 +81,8 @@ body {
 	display:flex;
 
 	position:absolute;
-	width:24px;
-	height:22px;
+	width:22px;
+	height:20px;
 	cursor:pointer;
 }
 
@@ -90,10 +90,10 @@ body {
 	position:absolute;
 	border-radius:50%;
 	cursor:pointer;
-	width:59px;
-	height:59px;
-	left:519px;
-	top:332px;
+	width:56px;
+	height:56px;
+	left:290px;
+	top:476px;
 }
 
 .character-selector-label {
@@ -110,8 +110,8 @@ body {
 	position:absolute;
 	width:50px;
 	height:14px;
-	left:531px;
-	top:371px;
+	left:299px;
+	top:445px;
 }
 
 /*////////////////////
