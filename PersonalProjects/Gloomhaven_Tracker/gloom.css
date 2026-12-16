@@ -13,11 +13,12 @@ body {
 }
 
 .page-container {
-	width:100%;
+	min-width:100%;
 	min-height:100vh;
+	max-width:200%;
 	display:flex;
 	flex-direction:column;
-	justify-content:center;
+	justify-content:space-between;
 	align-items:center;
 	text-align:center;
 }
@@ -69,10 +70,9 @@ body {
 }
 
 .character-level-selector {
-	font-size:16px;
+	font-size:14px;
 	font-family:PirataOne;
 	text-align:center;
-	text-indent:3px;
 	color:#e1e0df;
 
 	background-image:url("./Images/Level_Background.png");
@@ -81,8 +81,8 @@ body {
 	display:flex;
 
 	position:absolute;
-	width:22px;
-	height:20px;
+	width:17px;
+	height:17px;
 	cursor:pointer;
 }
 
@@ -90,10 +90,10 @@ body {
 	position:absolute;
 	border-radius:50%;
 	cursor:pointer;
-	width:56px;
-	height:56px;
-	left:290px;
-	top:476px;
+	width:45px;
+	height:45px;
+	left:232px;
+	top:381px;
 }
 
 .character-selector-label {
@@ -110,8 +110,8 @@ body {
 	position:absolute;
 	width:50px;
 	height:14px;
-	left:299px;
-	top:445px;
+	left:237px;
+	top:350px;
 }
 
 /*////////////////////
@@ -144,8 +144,8 @@ input {
 .enemy-selector {
 	border-radius:50%;
 	cursor:pointer;
-	width:37px;
-	height:37px;
+	width:30px;
+	height:30px;
 }
 
 .box-enemy {
@@ -156,8 +156,8 @@ input {
 	align-items:flex-start;
 	text-align:center;
 
-	max-height:875px;
-	min-width:450px;
+	max-height:775px;
+	min-width:300px;
 	margin-top:auto;
 	margin-bottom:auto;
 	row-gap:10px;
@@ -166,12 +166,12 @@ input {
 }
 
 .enemy-image {
-	height:124px;
+	height:110px;
 	width:auto;
 }
 
 .enemy-stat-image {
-	height:85px;
+	height:60px;
 	width:auto;
 }
 
@@ -193,13 +193,13 @@ input {
 }
 
 .action-Btn {
-	height:50px;
+	height:35px;
 	width:auto;
 	cursor:pointer;
 }
 
 .action-BtnD {
-	height:50px;
+	height:40px;
 	width:auto;
 	cursor:pointer;
 	border-radius:50%;
@@ -207,7 +207,7 @@ input {
 }
 
 .attribute-input {
-	width:27px;
+	width:22px;
 	background:transparent;
 	color:white;
 	border:none;
@@ -216,7 +216,7 @@ input {
 }
 
 .attribute-input-Score {
-	width:27px;
+	width:22px;
 	background:transparent;
 	color:white;
 	border:none;
@@ -234,7 +234,7 @@ input::-webkit-inner-spin-button {
 }
 
 .condition {
-	height:50px;
+	height:35px;
 	width:auto;
 	cursor:pointer;
 	draggable="true";
@@ -243,7 +243,7 @@ input::-webkit-inner-spin-button {
 }
 
 .element {
-	height:50px;
+	height:25px;
 	width:auto;
 	cursor:pointer;
 	draggable="true";
@@ -258,9 +258,9 @@ input::-webkit-inner-spin-button {
 	text-align:center;
 
 	border:1px solid white;
-	height:210px;
-	width:210px;
-	row-gap:20px;
+	height:240px;
+	width:40px;
+	row-gap:10px;
 }
 
 .box-summon {
@@ -282,17 +282,17 @@ input::-webkit-inner-spin-button {
 
 .summon-attack {
 	position:absolute;
-	height:40px;
-	width:40px;
-	bottom:40px;
+	height:32px;
+	width:32px;
+	bottom:32px;
 	left:3px;
 	cursor:pointer;
 	content:url("./Images/Icons/Cattack.png");
 }
 
 .summon-image {
-	height:146px;
-	width:120px;
+	height:119px;
+	width:96px;
 }
 
 

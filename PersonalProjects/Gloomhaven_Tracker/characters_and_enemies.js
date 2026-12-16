@@ -173,17 +173,17 @@ function makeSelectedCharacters() {
 		charBoxContainer.innerHTML = `
 			<div class="box-long" id="${charName}" style="column-gap:10px;">
 				<div class="box-tall" id="${charName + '_Conditions'}" ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"
-					style="min-width:50px;max-width:150px;height:172px; border:3px solid ${temp[i][3]};">
+					style="min-width:50px;max-width:150px;height:150px; border:1px solid ${temp[i][3]};">
 				</div>
 				<div class="box-tall" id="${charName + '_Container'}" style="position:relative">
-					<img src="${charSrc}" id="${charName + '_Image'}" class="Player" height="172" width="136">
+					<img src="${charSrc}" id="${charName + '_Image'}" class="Player" height="138" width="109">
 					<div class="box-long" style="column-gap:10px">
 						<p style="margin:5px; color:white;">L: ${selected_characters[i].level}</p>
 						<input type="number" id="${charName + '_Score'}" class="attribute-input">
 						<input type="number" id="${charName + '_Score02'}" class="attribute-input">
 					</div>
 				</div>
-				<div class="box-tall" style="row-gap:15px;">
+				<div class="box-tall">
 					<div class="box-long">
 						<img src="./Images/Icons/Attack.png" id="${charName + '_Attack_Btn'}" onclick="Attack(this.id)" class="action-Btn">
 						<p id="${charName + '_Attack'}" class="attribute-input">2</p>
@@ -195,7 +195,7 @@ function makeSelectedCharacters() {
 					<div class="box-long" style="column-gap:10px;">
 						<img src="./Images/Icons/Heal.png" id="${charName + '_Heal_Btn'}" class="action-Btn">
 						<div class="box-long">
-							<p id="${charName + '_Health'}" class="attribute-input" style="color:red;font-size:24px;width:40px;">${selected_characters[i].health}</p>
+							<p id="${charName + '_Health'}" class="attribute-input" style="color:red;font-size:24px;width:32px;">${selected_characters[i].health}</p>
 							<div class="box-tall">
 								<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${charName + '_Health'})" style="width:10px;height:10px; cursor:pointer;">
 								<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${charName + '_Health'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
@@ -262,19 +262,19 @@ function addSummon() {
 			<img class="summon-attack" id="${summon.name + '_Attack_Btn_'}" onclick="Attack(this.id)">
 			<div class="box-long" style="column-gap:5px;">
 				<div class="box-long" style="column-gap:5px;">
-					<p id="${summon.name + '_Attack'}" style="margin:5px; font-size:24px;">${summon.attack}</p>
+					<p id="${summon.name + '_Attack'}" style="margin:2px; font-size:19px;">${summon.attack}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Attack'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
 					</div>
-					<p id="${summon.name + "_Health"}" style="margin:5px; color:red; font-size:24px;" data-health="${summon.health}">${summon.health}</p>
+					<p id="${summon.name + "_Health"}" style="margin:2px; color:red; font-size:19px;" data-health="${summon.health}">${summon.health}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Health'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Health'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
 					</div>
 				</div>
 				<div class="box-long">
-					<p id="${summon.name + "_Shield"}" style="margin:5px; color:cyan; font-size:24px;" data-shield="${summon.shield}">${summon.shield}</p>
+					<p id="${summon.name + "_Shield"}" style="margin:2px; color:cyan; font-size:19px;" data-shield="${summon.shield}">${summon.shield}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${summon.name + '_Shield'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${summon.name + '_Shield'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
@@ -282,7 +282,7 @@ function addSummon() {
 				</div>
 			</div>
 		</div>
-		<div class="box-tall" id="${summon.name + '_Conditions'}" style="border:3px solid ${old[1]}; min-width:35px;max-width:70px;height:160px;"
+		<div class="box-tall" id="${summon.name + '_Conditions'}" style="border:1px solid ${old[1]}; min-width:35px;max-width:70px;height:150px;"
 			ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"></div>
 	</div>
 	`;
@@ -345,12 +345,12 @@ function addEnemy(array_type) {
 	//Set Type
 	if (array_type.includes("normal") ) {
 		enemies = normal_enemies;
-		color = "3px solid grey";
+		color = "1px solid grey";
 		enemyType = "2";
 	}
 	else if (array_type.includes("elite") ) {
 		enemies = elite_enemies;
-		color = "3px solid goldenrod";
+		color = "1px solid goldenrod";
 		enemyType = "1";
 	}
 
@@ -419,14 +419,14 @@ function addEnemy(array_type) {
 			<input type="number" class="enemy-ID" id="${enemy.name + '_Standee'}">
 			<div class="box-long" style="column-gap:5px;">
 				<div class="box-long">
-					<p id="${enemy.name + "_Health"}" style="margin:5px; color:red; font-size:24px;" data-health="${enemy.health}">${enemy.health}</p>
+					<p id="${enemy.name + "_Health"}" style="margin:5px; color:red; font-size:19px;" data-health="${enemy.health}">${enemy.health}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${enemy.name + '_Health'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${enemy.name + '_Health'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
 					</div>
 				</div>
 				<div class="box-long">
-					<p id="${enemy.name + "_Shield"}" style="margin:5px; color:cyan; font-size:24px;" data-shield="${enemy.shield}">${enemy.shield}</p>
+					<p id="${enemy.name + "_Shield"}" style="margin:5px; color:cyan; font-size:19px;" data-shield="${enemy.shield}">${enemy.shield}</p>
 					<div class="box-tall">
 						<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${enemy.name + '_Shield'})" style="width:10px;height:10px; cursor:pointer;">
 						<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${enemy.name + '_Shield'})" style="width:10px;height:10px; rotate:180deg; cursor:pointer;">
@@ -434,7 +434,7 @@ function addEnemy(array_type) {
 				</div>
 			</div>
 		</div>
-		<div class="box-tall" id="${enemy.name + '_Conditions'}" style="border:${color}; min-width:35px;max-width:70px;height:160px;"
+		<div class="box-tall" id="${enemy.name + '_Conditions'}" style="border:${color}; min-width:35px;max-width:70px;height:140px;"
 			ondrop="dropConditionHandler(event)" ondragover="dragoverHandler(event)"></div>
 	</div>
 	`;
@@ -471,44 +471,42 @@ function addEnemy(array_type) {
 					<img class="enemy-delete" onclick="removeCard(${eStatName})">
 					<div class="box-long">
 						<div class="box-tall" id="${eStatName + '_Normal'}">
-							<p style="margin:5px; color:white; font-size:20px;">M:${enemy.nMove}</p>
-							<p style="margin:5px; color:white; font-size:20px;" id="${eStatName + '_nAttack'}">A:${enemy.nAttack}</p>
-							<!--<p style="margin:5px; color:white; font-size:20px;">S:${enemy.nShield}</p>-->
+							<p style="margin:5px; color:white; font-size:16px;">M:${enemy.nMove}</p>
+							<p style="margin:5px; color:white; font-size:16px;" id="${eStatName + '_nAttack'}">A:${enemy.nAttack}</p>
 						</div>
 						<div class="box-tall" id="${eStatName + '_Elite'}">
-							<p style="margin:5px; color:gold; font-size:20px;">M:${enemy.eMove}</p>
-							<p style="margin:5px; color:gold; font-size:20px;" id="${eStatName + '_eAttack'}">A:${enemy.eAttack}</p>
-							<!--<!p style="margin:5px; color:gold; font-size:20px;">S:${enemy.eShield}</p>-->
+							<p style="margin:5px; color:gold; font-size:16px;">M:${enemy.eMove}</p>
+							<p style="margin:5px; color:gold; font-size:16px;" id="${eStatName + '_eAttack'}">A:${enemy.eAttack}</p>
 						</div>
 					</div>
 				</div>
 				<div class="box-tall" id="${eCardName}" style="position:relative">
 					<div class="box-long" style="column-gap:10px;">
-						<div class="box-long">
-							<img src="./Images/Icons/Flip.png" onclick="nextAction(${eCardName})" class="action-Btn" style="height:25px;">
+						<div class="box-long" style="margin-bottom:-15px;">
+							<img src="./Images/Icons/Flip.png" onclick="nextAction(${eCardName})" class="action-Btn" style="height:20px;">
 							<p id="${eActionName + '_Next'}" class="attribute-input" style="font-size:20px;">0</p>
 						</div>
-						<div class="box-long">
-							<img src="./Images/Icons/Attack.png" id="${eActionName + '_nAttack_Btn'}" onclick="Attack(this.id)" class="action-Btn" style="height:35px;">
+						<div class="box-long" style="margin-bottom:-15px;">
+							<img src="./Images/Icons/Attack.png" id="${eActionName + '_nAttack_Btn'}" onclick="Attack(this.id)" class="action-Btn" style="height:28px;">
 							<p id="${eActionName + '_nAttack'}" class="attribute-input" style="font-size:20px;">${enemy.nAttack}</p>
 							<div class="box-tall">
 								<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${eActionName + '_nAttack'})" style="width:10px;height:10px; cursor:pointer;">
 								<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${eActionName + '_nAttack'})" style="width:10px;height:10px; cursor:pointer; rotate:180deg;">
 							</div>
 						</div>
-						<div class="box-long">
-							<img src="./Images/Icons/Attack_Elite.png" id="${eActionName + '_eAttack_Btn'}" onclick="Attack(this.id)" class="action-Btn" style="height:35px;">
+						<div class="box-long" style="margin-bottom:-15px;">
+							<img src="./Images/Icons/Attack_Elite.png" id="${eActionName + '_eAttack_Btn'}" onclick="Attack(this.id)" class="action-Btn" style="height:28px;">
 							<p id="${eActionName + '_eAttack'}" class="attribute-input" style="font-size:20px; color:gold;border-color:gold">${enemy.eAttack}</p>
 							<div class="box-tall">
 								<img src="./Images/Icons/Arrow.png" onclick="addAttribute(${eActionName + '_eAttack'})" style="width:10px;height:10px; cursor:pointer;">
 								<img src="./Images/Icons/Arrow.png" onclick="subAttribute(${eActionName + '_eAttack'})" style="width:10px;height:10px; cursor:pointer; rotate:180deg;">
 							</div>
 						</div>
-						<img src="./Images/Icons/Shuffle.png" onclick="shuffleScoreCard(${eCardName})" class="action-Btn" style="height:25px;">
-						<img src="./Images/Icons/Flip.png" onclick="flipScoreCard(${eCardName})" id="${eCardName} + _Flip" class="action-Btn" style="height:25px;">
+						<img src="./Images/Icons/Shuffle.png" onclick="shuffleScoreCard(${eCardName})" class="action-Btn" style="height:20px; margin-bottom:-15px;">
+						<img src="./Images/Icons/Flip.png" onclick="flipScoreCard(${eCardName})" id="${eCardName} + _Flip" class="action-Btn" style="height:20px; margin-bottom:-15px;">
 					</div>
 					<div class="box-tall" style="position:relative">
-						<img src="./Images/Monster_Back.jpg" id="${eCardName + '_Img'}" style="height:auto;width:300px;">
+						<img src="./Images/Monster_Back.jpg" id="${eCardName + '_Img'}" style="height:auto;width:240px;">
 					</div>
 				</div>
 			</div>
