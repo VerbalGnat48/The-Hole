@@ -358,7 +358,7 @@ function addEnemy(array_type) {
 	var enemySrc = "./Images/Gloomhaven_2e/Enemies/" + enemies[enemySelection.value][0] + ".avif";
 
 	//Random People Generator
-	var random = getRandomIntInclusive(0, 512);
+/*	var random = getRandomIntInclusive(0, 512);
 	//Liam
 	if (random === 1) {
 		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "NurseLiamCard" + ".avif";
@@ -379,7 +379,7 @@ function addEnemy(array_type) {
 	if (random === 5) {
 		 enemySrc = "./Images/Gloomhaven_2e/Enemies/People/" + "Asher" + ".avif";
 	}
-
+*/
 	var level = Number(document.getElementById("Enemy_Selector_Levels").value);
 	var enemyName = enemies[enemySelection.value][0].replace(/\s+/g,"");
 	var health = 0;
